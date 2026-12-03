@@ -1,5 +1,5 @@
 ---
-title: "09. IP 주소를 알면 MAC 주소는 어떻게 찾는가: ARP와 RARP"
+title: "3.2 IP·MAC 주소와 ARP·RARP"
 description: IP 주소와 MAC 주소의 역할을 구분하고, ARP가 같은 링크에서 목적지 또는 다음 홉의 MAC 주소를 찾는 과정을 정리합니다.
 slug: study/network/ip-mac-arp-rarp
 contentType: study
@@ -156,4 +156,4 @@ RARP는 자신의 하드웨어 주소만 아는 부팅 호스트가 RARP 서버�
 - [RFC 2131: Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131)
 - [IEEE SA: MAC Addresses](https://standards.ieee.org/products-programs/regauth/mac/)
 
-이전: [라우터는 다음 경로를 어떻게 고르는가: 라우팅과 라우팅 테이블](/study/network/routing-and-routing-table/) · [연재 목록](/study/network/) · 다음: [네트워크 장치는 패킷을 어떻게 전달하는가: L2 스위치부터 L7 로드밸런서까지](/study/network/network-devices-and-ethernet/)
+이전: [3.1 라우팅과 라우팅 테이블 — 최장 프리픽스 일치](/study/network/routing-and-routing-table/) · [연재 목록](/study/network/) · 다음: [3.3 IPv4와 IPv6 주소 표현 — 이진수부터 헤더 차이까지](/study/network/ipv4-ipv6-addressing/)

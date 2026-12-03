@@ -1,5 +1,5 @@
 ---
-title: "19. 로그인 상태는 어디에 저장되는가: 세션 인증과 토큰 인증 비교"
+title: "9.1 세션 인증과 토큰 인증 — Access·Refresh Token 비교"
 description: 세션 기반 인증과 토큰 기반 인증의 상태 저장 위치, 요청 흐름, 로그아웃과 탈취 대응 방식을 비교합니다.
 slug: study/network/session-vs-token-authentication
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 19
+  order: 21
 ---
 
 세션 기반 인증과 토큰 기반 인증은 클라이언트가 보내는 값과 서버가 확인하는 상태의 위치가 다르다. 로그인 뒤의 같은 요청을 두 방식으로 처리하면 이 차이가 드러난다.
@@ -154,6 +154,367 @@ Refresh Token을 도입했다고 서버가 항상 무상태가 되는 것은 아
 
 쿠키의 자동 전송이 왜 위조 요청과 연결되는지, CORS 오류와 CSRF 방어를 왜 같은 것으로 볼 수 없는지는 [브라우저 보안 경계 글](/study/network/browser-security-boundaries/)에서 이어서 살핀다.
 
+### 로컬 모의 서버로 세션·토큰 검증 흐름 확인하기
+
+개념 비교만으로는 세션 즉시 폐기와 Refresh Token 회전 차단이 실제 HTTP 응답에서 어떻게 갈리는지 눈에 잘 띄지 않는다. 외부 패키지 없이 Node.js 표준 모듈(`node:http`, `node:crypto`)만으로 로컬 loopback(`127.0.0.1`) 모의 서버를 띄우면 두 흐름의 정상 응답과 기대 거절(`401`)을 같은 환경에서 대조할 수 있다.
+
+아래 코드는 합성 계정(`demo` / `demo-password`)을 메모리 `Map`으로 검증하는 독립 학습용 예제다. 세션 경로(`/session/*`)는 서버 저장소 조회와 삭제 직후의 거절을, 토큰 경로(`/token/*`)는 HS256 서명·클레임 검증과 Refresh Token 회전 및 재사용 감지를 확인한다.
+
+```js
+// auth-lab-server.mjs (Node.js 22+ 표준 모듈 전용)
+import http from 'node:http';
+import crypto from 'node:crypto';
+
+const HOST = '127.0.0.1';
+const PORT = Number(process.env.PORT ?? 4019);
+const rawTtl = Number(process.env.ACCESS_TTL_SEC ?? 30);
+const ACCESS_TTL_SEC = Number.isFinite(rawTtl) && rawTtl > 0 ? Math.floor(rawTtl) : 30;
+const MAX_BODY_BYTES = 16 * 1024;
+const ISSUER = 'auth-lab-issuer';
+const AUDIENCE = 'auth-lab-api';
+const SIGNING_SECRET = crypto.randomBytes(32);
+
+// 학습용 합성 계정
+const DEMO_USER = {
+  id: 'user-demo-1',
+  username: 'demo',
+  password: 'demo-password',
+  role: 'member',
+};
+
+const sessions = new Map();
+const refreshRecords = new Map();
+
+function sendJson(res, status, body, headers = {}) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    ...headers,
+  });
+  res.end(`${JSON.stringify(body)}\n`);
+}
+
+async function readJson(req) {
+  const chunks = [];
+  let totalBytes = 0;
+  for await (const chunk of req) {
+    totalBytes += chunk.length;
+    if (totalBytes > MAX_BODY_BYTES) {
+      return { error: 'payload_too_large' };
+    }
+    chunks.push(chunk);
+  }
+  if (chunks.length === 0) return { data: {} };
+  try {
+    const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+      return { error: 'invalid_json' };
+    }
+    return { data: parsed };
+  } catch {
+    return { error: 'invalid_json' };
+  }
+}
+
+function parseCookies(cookieHeader = '') {
+  const cookies = {};
+  for (const pair of cookieHeader.split(';')) {
+    const idx = pair.indexOf('=');
+    if (idx === -1) continue;
+    const key = pair.slice(0, idx).trim();
+    const value = pair.slice(idx + 1).trim();
+    if (key) cookies[key] = value;
+  }
+  return cookies;
+}
+
+function hasValidCredentials(body) {
+  return (
+    typeof body === 'object' &&
+    body !== null &&
+    typeof body.username === 'string' &&
+    typeof body.password === 'string' &&
+    body.username === DEMO_USER.username &&
+    body.password === DEMO_USER.password
+  );
+}
+
+function signAccessToken(user) {
+  const now = Math.floor(Date.now() / 1000);
+  const header = Buffer.from(
+    JSON.stringify({ alg: 'HS256', typ: 'JWT' }),
+  ).toString('base64url');
+  const payload = Buffer.from(
+    JSON.stringify({
+      iss: ISSUER,
+      aud: AUDIENCE,
+      sub: user.id,
+      role: user.role,
+      iat: now,
+      exp: now + ACCESS_TTL_SEC,
+    }),
+  ).toString('base64url');
+  const signingInput = `${header}.${payload}`;
+  const sig = crypto
+    .createHmac('sha256', SIGNING_SECRET)
+    .update(signingInput)
+    .digest('base64url');
+  return `${signingInput}.${sig}`;
+}
+
+function verifyAccessToken(token) {
+  const parts = token.split('.');
+  if (parts.length !== 3) return null;
+  const [encodedHeader, encodedPayload, encodedSig] = parts;
+
+  let header;
+  let payload;
+  try {
+    header = JSON.parse(Buffer.from(encodedHeader, 'base64url').toString('utf8'));
+    payload = JSON.parse(Buffer.from(encodedPayload, 'base64url').toString('utf8'));
+  } catch {
+    return null;
+  }
+
+  if (!header || header.alg !== 'HS256' || !payload) return null;
+
+  const expectedSig = crypto
+    .createHmac('sha256', SIGNING_SECRET)
+    .update(`${encodedHeader}.${encodedPayload}`)
+    .digest('base64url');
+  const expectedBuf = Buffer.from(expectedSig, 'utf8');
+  const actualBuf = Buffer.from(encodedSig, 'utf8');
+  if (
+    actualBuf.length !== expectedBuf.length ||
+    !crypto.timingSafeEqual(actualBuf, expectedBuf)
+  ) {
+    return null;
+  }
+
+  const now = Math.floor(Date.now() / 1000);
+  if (
+    payload.iss !== ISSUER ||
+    payload.aud !== AUDIENCE ||
+    typeof payload.sub !== 'string' ||
+    typeof payload.exp !== 'number' ||
+    payload.exp <= now
+  ) {
+    return null;
+  }
+  return payload;
+}
+
+function issueTokenPair(user, familyId) {
+  const accessToken = signAccessToken(user);
+  const refreshToken = crypto.randomBytes(32).toString('base64url');
+  refreshRecords.set(refreshToken, {
+    familyId,
+    userId: user.id,
+    username: user.username,
+    role: user.role,
+    used: false,
+    revoked: false,
+  });
+  return {
+    tokenType: 'Bearer',
+    accessToken,
+    refreshToken,
+    expiresIn: ACCESS_TTL_SEC,
+  };
+}
+
+function revokeFamily(familyId) {
+  for (const record of refreshRecords.values()) {
+    if (record.familyId === familyId) record.revoked = true;
+  }
+}
+
+const server = http.createServer(async (req, res) => {
+  const { pathname } = new URL(req.url ?? '/', `http://${HOST}`);
+
+  if (req.method === 'POST' && pathname === '/session/login') {
+    const parsed = await readJson(req);
+    if (parsed.error === 'payload_too_large') {
+      return sendJson(res, 413, { error: 'payload_too_large' });
+    }
+    if (parsed.error) return sendJson(res, 400, { error: 'invalid_json' });
+    if (!hasValidCredentials(parsed.data)) {
+      return sendJson(res, 401, { error: 'invalid_credentials' });
+    }
+    const sid = crypto.randomBytes(24).toString('base64url');
+    sessions.set(sid, {
+      userId: DEMO_USER.id,
+      username: DEMO_USER.username,
+      role: DEMO_USER.role,
+    });
+    res.writeHead(204, {
+      'Set-Cookie': `sid=${sid}; Path=/; HttpOnly; SameSite=Lax`,
+    });
+    return res.end();
+  }
+
+  if (req.method === 'GET' && pathname === '/session/me') {
+    const { sid } = parseCookies(req.headers.cookie);
+    const session = sid ? sessions.get(sid) : undefined;
+    if (!session) return sendJson(res, 401, { error: 'invalid_session' });
+    return sendJson(res, 200, { auth: 'session', user: session });
+  }
+
+  if (req.method === 'POST' && pathname === '/session/logout') {
+    const { sid } = parseCookies(req.headers.cookie);
+    if (sid) sessions.delete(sid);
+    res.writeHead(204, {
+      'Set-Cookie': 'sid=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0',
+    });
+    return res.end();
+  }
+
+  if (req.method === 'POST' && pathname === '/token/login') {
+    const parsed = await readJson(req);
+    if (parsed.error === 'payload_too_large') {
+      return sendJson(res, 413, { error: 'payload_too_large' });
+    }
+    if (parsed.error) return sendJson(res, 400, { error: 'invalid_json' });
+    if (!hasValidCredentials(parsed.data)) {
+      return sendJson(res, 401, { error: 'invalid_credentials' });
+    }
+    const familyId = crypto.randomBytes(16).toString('hex');
+    return sendJson(res, 200, issueTokenPair(DEMO_USER, familyId));
+  }
+
+  if (req.method === 'GET' && pathname === '/token/me') {
+    const match = (req.headers.authorization ?? '').match(/^Bearer\s+(\S+)$/i);
+    const claims = match ? verifyAccessToken(match[1]) : null;
+    if (!claims) {
+      return sendJson(
+        res,
+        401,
+        { error: 'invalid_token' },
+        { 'WWW-Authenticate': 'Bearer error="invalid_token"' },
+      );
+    }
+    return sendJson(res, 200, {
+      auth: 'bearer',
+      sub: claims.sub,
+      role: claims.role,
+      exp: claims.exp,
+    });
+  }
+
+  if (req.method === 'POST' && pathname === '/token/refresh') {
+    const parsed = await readJson(req);
+    if (parsed.error === 'payload_too_large') {
+      return sendJson(res, 413, { error: 'payload_too_large' });
+    }
+    if (parsed.error) return sendJson(res, 400, { error: 'invalid_json' });
+    const tokenValue =
+      typeof parsed.data.refreshToken === 'string'
+        ? parsed.data.refreshToken.trim()
+        : '';
+    const record = tokenValue ? refreshRecords.get(tokenValue) : undefined;
+    if (!record) return sendJson(res, 401, { error: 'invalid_refresh_token' });
+    if (record.used) {
+      revokeFamily(record.familyId);
+      return sendJson(res, 401, { error: 'refresh_token_reuse_detected' });
+    }
+    if (record.revoked) {
+      return sendJson(res, 401, { error: 'refresh_token_revoked' });
+    }
+    record.used = true;
+    const nextPair = issueTokenPair(
+      { id: record.userId, username: record.username, role: record.role },
+      record.familyId,
+    );
+    return sendJson(res, 200, nextPair);
+  }
+
+  return sendJson(res, 404, { error: 'not_found' });
+});
+
+server.listen(PORT, HOST, () => {
+  const { port } = server.address();
+  console.log(`auth-lab listening on http://${HOST}:${port}`);
+});
+```
+
+코드를 `auth-lab-server.mjs`로 저장한 뒤 한 터미널에서 서버를 실행한다. 다른 터미널에서 세션 흐름과 토큰 흐름을 차례로 호출해 정상 응답과 기대 거절을 확인한다.
+
+```sh
+# 터미널 1: 로컬 loopback 모의 서버 실행
+node auth-lab-server.mjs
+```
+
+먼저 세션 인증 흐름을 확인한다. 로그아웃 요청에 `-c`를 주지 않고 `-b`만 쓰면, 서버에서 세션을 지운 뒤에도 클라이언트 쪽에 남아 있던 이전 `sid` 쿠키를 다시 보내는 상황을 재현할 수 있다.
+
+```sh
+# 1) 세션 로그인: 불투명 sid 쿠키 발급 (기대 상태: 204)
+curl -i -s -c /tmp/auth-lab.cookies -X POST http://127.0.0.1:4019/session/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"demo","password":"demo-password"}'
+
+# 2) 세션 쿠키로 보호 자원 조회 (기대 상태: 200)
+curl -i -s -b /tmp/auth-lab.cookies http://127.0.0.1:4019/session/me
+
+# 3) 로그아웃으로 서버 sessions Map에서 항목 삭제 (기대 상태: 204)
+curl -i -s -b /tmp/auth-lab.cookies -X POST http://127.0.0.1:4019/session/logout
+
+# 4) 삭제 전 쿠키 재전송: 서버 상태가 없어 즉시 거절 (기대 상태: 401)
+curl -i -s -b /tmp/auth-lab.cookies http://127.0.0.1:4019/session/me
+```
+
+이어서 토큰 인증과 Refresh Token 회전 흐름을 확인한다. Access Token 조회와 변조 토큰 거절을 점검한 뒤, Refresh Token을 한 번 교체하고 이미 사용된 이전 값을 다시 보내 계열 전체가 폐기되는지 본다.
+
+```sh
+# 1) 토큰 로그인: Access Token(AT1)과 Refresh Token(RT1) 발급 (기대 상태: 200)
+LOGIN_JSON=$(curl -s -X POST http://127.0.0.1:4019/token/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"demo","password":"demo-password"}')
+AT1=$(printf '%s' "$LOGIN_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.accessToken);")
+RT1=$(printf '%s' "$LOGIN_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.refreshToken);")
+
+# 2) Bearer Access Token으로 조회 (기대 상태: 200)
+curl -i -s -H "Authorization: Bearer $AT1" http://127.0.0.1:4019/token/me
+
+# 3) 페이로드 role만 바꾼 변조 토큰 전송: 서명 불일치로 거절 (기대 상태: 401)
+BAD_AT=$(node -e "
+  const [h, p, s] = process.argv[1].split('.');
+  const claims = JSON.parse(Buffer.from(p, 'base64url').toString('utf8'));
+  claims.role = 'admin';
+  const nextPayload = Buffer.from(JSON.stringify(claims)).toString('base64url');
+  console.log([h, nextPayload, s].join('.'));
+" "$AT1")
+curl -i -s -H "Authorization: Bearer $BAD_AT" http://127.0.0.1:4019/token/me
+
+# 4) Refresh Token 회전: RT1을 사용 처리하고 새 AT2·RT2 발급 (기대 상태: 200)
+REFRESH_JSON=$(curl -s -X POST http://127.0.0.1:4019/token/refresh \
+  -H 'Content-Type: application/json' \
+  -d "{\"refreshToken\":\"$RT1\"}")
+AT2=$(printf '%s' "$REFRESH_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.accessToken);")
+RT2=$(printf '%s' "$REFRESH_JSON" | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.refreshToken);")
+
+# 5) 교체된 새 Access Token(AT2) 조회 확인 (기대 상태: 200)
+curl -i -s -H "Authorization: Bearer $AT2" http://127.0.0.1:4019/token/me
+
+# 6) 이미 사용된 이전 Refresh Token(RT1) 재제출: 재사용 감지 및 계열 폐기 (기대 상태: 401)
+curl -i -s -X POST http://127.0.0.1:4019/token/refresh \
+  -H 'Content-Type: application/json' \
+  -d "{\"refreshToken\":\"$RT1\"}"
+
+# 7) 계열 폐기 뒤 새 Refresh Token(RT2)도 함께 거절되는지 확인 (기대 상태: 401)
+curl -i -s -X POST http://127.0.0.1:4019/token/refresh \
+  -H 'Content-Type: application/json' \
+  -d "{\"refreshToken\":\"$RT2\"}"
+```
+
+만료 거절도 짧은 수명으로 바로 확인할 수 있다. 서버를 `ACCESS_TTL_SEC=1 node auth-lab-server.mjs`로 다시 띄운 뒤 `/token/login`으로 받은 Access Token을 2초 뒤에 `/token/me`로 보내면, `exp` 검증 실패로 `401 Unauthorized`가 돌아온다.
+
+**브라우저 쿠키와 CLI 요청의 검증 범위는 다르다.** `curl` 같은 CLI 도구는 서버가 `Set-Cookie` 헤더와 속성을 의도대로 내리는지, `Cookie` 헤더에 실린 세션 ID를 서버 저장소가 조회하고 로그아웃 뒤 즉시 `401`로 거절하는지 검증한다. 반면 도메인·경로·`SameSite` 조건에 따른 자동 쿠키 첨부, `HttpOnly`가 `document.cookie` 자바스크립트 접근을 막는지 여부, HTTPS에서의 `Secure` 강제는 실제 브라우저 환경에서만 검증할 수 있다.
+
+이 모의 서버는 로컬 테스트 환경에서 정상 흐름과 기대 거절만 대조하기 위한 구조다. 합성 계정을 코드 상수로 두었고 상태를 단일 프로세스 메모리 `Map`에 보관한다. 그래서 서버를 재시작하면 세션과 Refresh 기록이 사라지고, 여러 서버 인스턴스 사이에서도 상태가 공유되지 않는다.
+
+HTTP loopback(`127.0.0.1`)에서 동작하므로 `Set-Cookie`의 `Secure` 속성도 생략했다. 실제 운영 서비스에서는 직접 작성한 간이 서명·비교 코드 대신 검증된 인증 라이브러리와 안전한 비밀번호 해시 저장을 써야 한다. 여기에 HTTPS 전용 전송(`Secure`), 키 관리·회전, Redis나 데이터베이스 같은 공유 저장소를 함께 구성한다.
+
+**로컬 모의 서버에서도 세션은 삭제 직후 차단되고, 토큰은 서명·만료 검증과 별개로 Refresh 회전 상태를 서버에 둘 때 이전 토큰 재사용을 막을 수 있다.**
+
 ## 장점과 한계
 
 세션 기반 인증은 서버가 상태를 직접 관리하므로 로그아웃과 강제 만료를 바로 반영하기 쉽다. 세션에 담긴 권한이 바뀌어도 다음 조회부터 적용할 수 있다. 반면 서버가 늘어나면 세션 저장소를 공유해야 하고, 저장소의 지연이나 장애가 인증 요청에 영향을 준다.
@@ -190,6 +551,7 @@ Access Token의 수명을 짧게 두면 탈취됐을 때 사용할 수 있는 �
 - [ ] Refresh Token 회전과 폐기 때문에 서버 상태가 필요할 수 있음을 설명할 수 있다.
 - [ ] 세션과 토큰을 로그아웃, 확장, 탈취 대응 기준으로 비교할 수 있다.
 - [ ] 쿠키로 전달하는 자격 증명에 CSRF 방어를 검토해야 하는 이유를 설명할 수 있다.
+- [ ] 세션 로그아웃 즉시 폐기, JWT 변조·만료 거절, Refresh Token 회전 및 재사용 시 계열 폐기가 어떻게 동작하고 CLI와 브라우저 검증 범위가 무엇이 다른지 설명할 수 있다.
 
 ## 참고 자료
 
@@ -198,10 +560,14 @@ Access Token의 수명을 짧게 두면 탈취됐을 때 사용할 수 있는 �
 - [로그인 #3. 토큰기반인증방식(access토큰, refresh토큰) 개념 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=141252)
 - [로그인 #4. 토큰기반인증방식(access토큰, refresh토큰) 실습 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=141253)
 - [RFC 7519: JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519)
+- [RFC 7515: JSON Web Signature (JWS)](https://www.rfc-editor.org/rfc/rfc7515)
 - [RFC 8725: JSON Web Token Best Current Practices](https://www.rfc-editor.org/rfc/rfc8725)
 - [RFC 6750: The OAuth 2.0 Authorization Framework: Bearer Token Usage](https://www.rfc-editor.org/rfc/rfc6750)
 - [RFC 9700: Best Current Practice for OAuth 2.0 Security](https://www.rfc-editor.org/rfc/rfc9700)
-- [RFC 10025: Cookies: HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc10025)
+- [RFC 6265: HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265.html)
+- [IETF Internet-Draft: Cookies: HTTP State Management Mechanism (draft-ietf-httpbis-rfc6265bis-22, Final Approval Pending)](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22)
 - [Express session middleware](https://expressjs.com/en/resources/middleware/session.html)
+- [Node.js Documentation: HTTP](https://nodejs.org/api/http.html)
+- [Node.js Documentation: Crypto](https://nodejs.org/api/crypto.html)
 
-이전: [브라우저 저장소는 무엇이 다른가: 로컬스토리지·세션스토리지·쿠키 비교](/study/network/browser-storage-and-cookies/) · [연재 목록](/study/network/) · 다음: [HTTP 요청은 무엇을 뜻하는가: 메서드·상태 코드·멱등성](/study/network/http-methods-status-and-idempotency/)
+이전: [8.1 브라우저 저장소와 캐시 — 로컬스토리지·세션스토리지·쿠키](/study/network/browser-storage-and-cookies/) · [연재 목록](/study/network/) · 다음: [10.1 HTTPS 암호화와 인증서 — 기밀성·키 합의·서버 인증](/study/network/https-cryptography-and-certificates/)

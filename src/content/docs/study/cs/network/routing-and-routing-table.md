@@ -1,5 +1,5 @@
 ---
-title: "08. 라우터는 다음 경로를 어떻게 고르는가: 라우팅과 라우팅 테이블"
+title: "3.1 라우팅과 라우팅 테이블 — 최장 프리픽스 일치"
 description: 라우팅과 라우터의 역할을 구분하고, 라우팅 테이블의 프리픽스·게이트웨이·인터페이스·메트릭을 읽어 패킷의 다음 경로가 선택되는 과정을 정리합니다.
 slug: study/network/routing-and-routing-table
 contentType: study
@@ -142,4 +142,4 @@ default via 192.0.2.1 dev eth0 metric 100
 - [RFC 4632: Classless Inter-domain Routing (CIDR)](https://www.rfc-editor.org/rfc/rfc4632)
 - [ip-route(8): Linux routing table management](https://man7.org/linux/man-pages/man8/ip-route.8.html)
 
-이전: [TCP 연결의 생명주기: 3-way에서 TIME_WAIT까지](/study/network/tcp-connection-lifecycle/) · [연재 목록](/study/network/) · 다음: [IP 주소를 알면 MAC 주소는 어떻게 찾는가: ARP와 RARP](/study/network/ip-mac-arp-rarp/)
+이전: [2.4 TCP 연결 생명주기 — 3-way에서 TIME_WAIT까지](/study/network/tcp-connection-lifecycle/) · [연재 목록](/study/network/) · 다음: [3.2 IP·MAC 주소와 ARP·RARP](/study/network/ip-mac-arp-rarp/)

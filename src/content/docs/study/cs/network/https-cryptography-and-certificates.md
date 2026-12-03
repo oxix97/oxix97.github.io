@@ -1,5 +1,5 @@
 ---
-title: "16. HTTPS 암호화와 인증서: 기밀성·키 합의·서버 인증"
+title: "10.1 HTTPS 암호화와 인증서 — 기밀성·키 합의·서버 인증"
 description: HTTPS에서 대칭키·공개키·전자서명·인증서가 나누어 맡는 역할을 정리합니다.
 slug: study/network/https-cryptography-and-certificates
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 16
+  order: 22
 ---
 
 HTTPS를 “데이터를 암호화한다”로만 설명하면 상대가 진짜 서버인지 확인하는 절차가 빠진다. 대칭키, 공개키, 전자서명과 인증서가 어떤 문제를 해결하는지 구분해 보자.
@@ -73,4 +73,4 @@ HTTPS는 서버 애플리케이션이 정직하거나 안전하다는 보증은 
 - [RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
-이전: [HTTP/2와 HTTP/3: 멀티플렉싱과 HOL의 변화](/study/network/http-2-and-http-3/) · [연재 목록](/study/network/) · 다음: [TLS 1.3 핸드셰이크는 연결 키를 어떻게 만드는가](/study/network/https-tls-1-3-handshake/)
+이전: [9.1 세션 인증과 토큰 인증 — Access·Refresh Token 비교](/study/network/session-vs-token-authentication/) · [연재 목록](/study/network/) · 다음: [10.2 TLS 1.3 핸드셰이크 — 키 파생과 0-RTT](/study/network/https-tls-1-3-handshake/)

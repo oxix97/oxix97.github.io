@@ -1,5 +1,5 @@
 ---
-title: "25. 브라우저 렌더링: HTML에서 화면까지"
+title: "7.1 브라우저 렌더링 — HTML에서 화면까지"
 description: 브라우저가 DOM·CSSOM을 만들고 레이아웃·그리기·합성으로 화면을 표시하는 흐름을 정리합니다.
 slug: study/network/browser-rendering
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 25
+  order: 18
 ---
 
 서버 응답이 도착했다고 화면이 곧바로 완성되지는 않는다. HTML 파싱과 스타일 계산, 레이아웃과 그리기가 어떤 순서로 이어지는지 보면 응답 시간과 화면 표시 지연을 구분하기 쉽다.
@@ -74,4 +74,4 @@ DOM은 HTML 문서의 노드와 관계를 표현하고 CSSOM은 CSS 규칙과 �
 - [MDN: How browsers work](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work)
 - [MDN: Critical rendering path](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path)
 
-이전: [브라우저 보안 경계: CORS·XSS·CSRF는 무엇이 다른가](/study/network/browser-security-boundaries/) · [연재 목록](/study/network/) · 다음: [주소 입력부터 화면까지: DNS·연결·요청·렌더링 이어 보기](/study/network/url-to-screen/)
+이전: [6.4 REST API — 리소스·표현·아키텍처 제약](/study/network/rest-api/) · [연재 목록](/study/network/) · 다음: [7.2 주소 입력부터 화면까지 — DNS 조회·연결·렌더링](/study/network/url-to-screen/)

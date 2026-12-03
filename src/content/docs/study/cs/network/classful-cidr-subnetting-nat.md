@@ -1,5 +1,5 @@
 ---
-title: "13. 클래스풀에서 CIDR과 NAT까지: IPv4 주소 부족을 다루는 방법"
+title: "3.4 클래스풀·CIDR·서브네팅과 NAT"
 description: 클래스풀 주소 체계의 한계부터 CIDR·서브네팅 계산과 사설 주소·NAT의 동작 및 한계까지 정리합니다.
 slug: study/network/classful-cidr-subnetting-nat
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 13
+  order: 11
 ---
 
 IPv4 주소 부족은 32비트라는 크기만의 문제가 아니다. 필요한 규모와 맞지 않는 주소 블록을 할당하면 사용하지 못하는 주소가 늘어난다. 클래스풀에서 CIDR로 바뀐 이유와 사설 주소, NAT가 맡은 역할을 함께 보면 어떤 문제를 각각 줄였는지 구분할 수 있다.
@@ -56,7 +56,7 @@ CIDR(Classless Inter-Domain Routing)는 클래스 경계 대신 프리픽스 길
 | 서브네팅 | 하나의 프리픽스를 더 작은 네트워크로 분할하는 작업 | `/24`를 네 개의 `/26`으로 분할 |
 | 경로 집계 | 여러 연속 프리픽스를 더 큰 하나의 경로로 광고하는 작업 | 두 `/25`를 `/24`로 집계 |
 
-CIDR 프리픽스는 앞 글의 라우팅 테이블에서도 사용했다. 여러 경로가 목적지와 일치하면 가장 긴 프리픽스가 더 구체적인 경로로 선택된다.
+CIDR 프리픽스는 [라우팅과 라우팅 테이블 글](/study/network/routing-and-routing-table/)에서도 사용했다. 여러 경로가 목적지와 일치하면 가장 긴 프리픽스가 더 구체적인 경로로 선택된다.
 
 ## `192.168.1.130/26` 계산하기
 
@@ -191,4 +191,4 @@ Basic NAT는 IP 주소를 다른 IP 주소로 변환하고, NAPT는 IP 주소와
 - [RFC 1918: Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918)
 - [RFC 3022: Traditional IP Network Address Translator](https://datatracker.ietf.org/doc/html/rfc3022)
 
-이전: [IPv4와 IPv6 주소는 어떻게 읽는가: 이진수와 주소 표현](/study/network/ipv4-ipv6-addressing/) · [연재 목록](/study/network/) · 다음: [HTTP 메시지와 HTTP/1.x: 헤더·연결 재사용·HOL](/study/network/http-messages-and-http-1/)
+이전: [3.3 IPv4와 IPv6 주소 표현 — 이진수부터 헤더 차이까지](/study/network/ipv4-ipv6-addressing/) · [연재 목록](/study/network/) · 다음: [4.1 계층별 네트워크 장치와 이더넷 — 스위치·라우터·로드밸런서](/study/network/network-devices-and-ethernet/)

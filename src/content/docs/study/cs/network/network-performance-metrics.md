@@ -1,5 +1,5 @@
 ---
-title: "01. 대역폭이 넓어도 느릴 수 있는 이유: 트래픽·처리량·RTT의 차이"
+title: "1.1 네트워크와 성능 지표 — 트래픽·처리량·대역폭·RTT"
 description: 트래픽, 대역폭, 처리량, RTT를 구분하고 API 지연을 네트워크와 애플리케이션 시간으로 나누어 판단하는 방법을 정리합니다.
 slug: study/network/network-performance-metrics
 contentType: study
@@ -16,9 +16,16 @@ sidebar:
 
 ## 핵심 요약
 
+- 네트워크는 단말·서버·스위치·라우터 같은 노드와 이를 유무선으로 잇는 링크로 구성되며, 성능 지표는 어느 노드와 링크 구간을 쟀는지부터 고정해야 한다.
 - 대역폭은 링크의 용량 상한이고, 처리량은 정한 계층과 구간에서 실제로 달성한 전송률이다.
 - 트래픽은 관측 지점을 지난 부하를 뜻한다. 처리량과 비교하려면 단위·시간 창·계층을 먼저 맞춰야 한다.
 - RTT는 두 방향 경로를 합친 왕복 지연이다. API 응답 시간은 RTT에 연결 설정, 서버 처리, 데이터 전송 등이 더해진 별도 지표다.
+
+## 네트워크를 이루는 노드와 링크
+
+네트워크는 데이터를 주고받는 **노드(Node)**와 노드 사이를 잇는 **링크(Link)**가 모인 구조다. 클라이언트 단말과 애플리케이션·DB 서버처럼 데이터를 생성하고 소비하는 종단 호스트도 노드이고, 프레임과 패킷을 중계하는 스위치·라우터·로드밸런서 같은 장비도 노드다. 링크는 구리선·광섬유 같은 유선 케이블이나 Wi-Fi 무선 채널처럼 노드 사이에서 데이터를 옮기는 물리적·논리적 통로를 뜻한다.
+
+요청 하나도 브라우저에서 출발해 무선 채널, 스위치, 라우터, 서버를 차례로 지난다. **같은 `100 Mbps`나 `50 ms`라도 어느 노드의 인터페이스인지, 단일 링크의 상한인지, 종단 간 실제 전송 결과인지에 따라 뜻이 달라진다.** 이 구조를 먼저 떠올려야 뒤이어 나오는 네 가지 성능 지표와 다음 글의 토폴로지·병목 분석이 한 흐름으로 이어진다.
 
 같은 `Mbps` 단위를 써도 무엇을 세었는지에 따라 값의 의미가 달라진다. 다음 질문으로 측정 범위를 먼저 고정한다.
 
@@ -123,11 +130,13 @@ RTT는 한 종단이 프로브를 보낸 뒤 대응 응답을 받을 때까지�
 - [ ] RTT와 애플리케이션 처리 시간을 분리해 API 지연 원인을 확인할 수 있다.
 - [ ] RTT·재전송과 trace의 서버·의존성 시간을 함께 비교할 수 있다.
 - [ ] REST API, gRPC, Kafka, 외부 API가 각각 어떤 관측 맥락을 만드는지 구분할 수 있다.
+- [ ] 네트워크를 노드와 링크로 나누고, 각 성능 지표가 어느 구간을 측정하는지 연결해 설명할 수 있다.
 
 ## 참고 자료
 
 - [네트워크의 기초 #1. 네트워크, 처리량, 트래픽, 대역폭, RTT ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=121330)
 - [RFC 2681: A Round-trip Delay Metric for IPPM](https://www.rfc-editor.org/rfc/rfc2681)
 - [RFC 6349: Framework for TCP Throughput Testing](https://www.rfc-editor.org/rfc/rfc6349)
+- [RFC 8200: Internet Protocol, Version 6 Specification (§2 Terminology)](https://www.rfc-editor.org/rfc/rfc8200#section-2)
 
-[연재 목록](/study/network/) · 다음: [연결 구조가 장애 범위를 결정한다: 네트워크 토폴로지와 병목 분석](/study/network/topology-and-bottlenecks/)
+[연재 목록](/study/network/) · 다음: [1.2 네트워크 토폴로지와 병목](/study/network/topology-and-bottlenecks/)

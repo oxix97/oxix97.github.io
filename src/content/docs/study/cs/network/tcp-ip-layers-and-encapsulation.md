@@ -1,5 +1,5 @@
 ---
-title: "04. TCP/IP 4계층은 데이터를 어떻게 전달하는가"
+title: "2.1 TCP/IP 4계층과 캡슐화 — PDU와 OSI 7계층"
 description: TCP/IP 네 계층의 책임과 PDU를 구분하고 TCP 기반 HTTP/1.1 데이터가 캡슐화·역캡슐화되는 과정을 정리합니다.
 slug: study/network/tcp-ip-layers-and-encapsulation
 contentType: study
@@ -145,4 +145,4 @@ OSI 7계층은 통신 역할을 애플리케이션부터 물리 계층까지 세
 - [RFC 9000: QUIC: A UDP-Based Multiplexed and Secure Transport](https://www.rfc-editor.org/rfc/rfc9000)
 - [RFC 9114: HTTP/3](https://www.rfc-editor.org/rfc/rfc9114)
 
-이전: [유니캐스트부터 WAN까지: 네트워크를 구분하는 두 가지 기준](/study/network/network-classification/) · [연재 목록](/study/network/) · 다음: [TCP와 UDP는 오류를 어떻게 다루는가: 신뢰성·체크섬·CRC](/study/network/tcp-udp-checksums-crc/)
+이전: [1.3 네트워크 분류 — 유니캐스트부터 WAN까지](/study/network/network-classification/) · [연재 목록](/study/network/) · 다음: [2.2 TCP와 UDP — 신뢰성·체크섬·CRC](/study/network/tcp-udp-checksums-crc/)

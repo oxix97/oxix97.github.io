@@ -1,5 +1,5 @@
 ---
-title: "02. 연결 구조가 장애 범위를 결정한다: 네트워크 토폴로지와 병목 분석"
+title: "1.2 네트워크 토폴로지와 병목"
 description: 네트워크 토폴로지별 연결 구조와 위험을 비교하고, 백엔드 요청 경로에서 병목을 측정해 찾는 순서를 정리합니다.
 slug: study/network/topology-and-bottlenecks
 contentType: study
@@ -183,4 +183,4 @@ sidebar:
 - [네트워크의 기초 #4.  병목현상과 네트워크 토폴로지의 필요성 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=130662)
 - [Google SRE Book: Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/)
 
-이전: [대역폭이 넓어도 느릴 수 있는 이유: 트래픽·처리량·RTT의 차이](/study/network/network-performance-metrics/) · [연재 목록](/study/network/) · 다음: [유니캐스트부터 WAN까지: 네트워크를 구분하는 두 가지 기준](/study/network/network-classification/)
+이전: [1.1 네트워크와 성능 지표 — 트래픽·처리량·대역폭·RTT](/study/network/network-performance-metrics/) · [연재 목록](/study/network/) · 다음: [1.3 네트워크 분류 — 유니캐스트부터 WAN까지](/study/network/network-classification/)

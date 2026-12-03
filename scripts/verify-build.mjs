@@ -180,113 +180,140 @@ if (!networkMain) {
   throw new Error('network hub is missing its <main>...</main> content');
 }
 
+const expectedNetworkGroups = [
+  '1. 네트워크 기초',
+  '2. TCP/IP 및 OSI 계층',
+  '3. IP 주소 체계 및 라우팅',
+  '4. 네트워크 장치',
+  '5. 유선 및 무선 네트워크',
+  '6. HTTP 및 REST API',
+  '7. DNS 및 브라우저 동작',
+  '8. 브라우저 저장소 및 캐싱',
+  '9. 인증 및 인가',
+  '10. 네트워크 및 웹 보안',
+  '11. 대규모 트래픽 대응',
+];
+
 const expectedNetworkLinks = [
   {
     href: './network-performance-metrics/',
-    title: '대역폭이 넓어도 느릴 수 있는 이유: 트래픽·처리량·RTT의 차이',
+    title: '1.1 네트워크와 성능 지표 — 트래픽·처리량·대역폭·RTT',
   },
   {
     href: './topology-and-bottlenecks/',
-    title: '연결 구조가 장애 범위를 결정한다: 네트워크 토폴로지와 병목 분석',
+    title: '1.2 네트워크 토폴로지와 병목',
   },
   {
     href: './network-classification/',
-    title: '유니캐스트부터 WAN까지: 네트워크를 구분하는 두 가지 기준',
+    title: '1.3 네트워크 분류 — 유니캐스트부터 WAN까지',
   },
   {
     href: './tcp-ip-layers-and-encapsulation/',
-    title: 'TCP/IP 4계층은 데이터를 어떻게 전달하는가',
+    title: '2.1 TCP/IP 4계층과 캡슐화 — PDU와 OSI 7계층',
   },
   {
     href: './tcp-udp-checksums-crc/',
-    title: 'TCP와 UDP는 오류를 어떻게 다루는가: 신뢰성·체크섬·CRC',
+    title: '2.2 TCP와 UDP — 신뢰성·체크섬·CRC',
   },
   {
     href: './mtu-mss-pmtud-nagle/',
-    title: 'MTU·MSS·PMTUD와 네이글 알고리즘',
+    title: '2.3 MTU·MSS·PMTUD와 네이글 알고리즘',
   },
   {
     href: './tcp-connection-lifecycle/',
-    title: 'TCP 연결의 생명주기: 3-way에서 TIME_WAIT까지',
+    title: '2.4 TCP 연결 생명주기 — 3-way에서 TIME_WAIT까지',
   },
   {
     href: './routing-and-routing-table/',
-    title: '라우터는 다음 경로를 어떻게 고르는가: 라우팅과 라우팅 테이블',
+    title: '3.1 라우팅과 라우팅 테이블 — 최장 프리픽스 일치',
   },
   {
     href: './ip-mac-arp-rarp/',
-    title: 'IP 주소를 알면 MAC 주소는 어떻게 찾는가: ARP와 RARP',
-  },
-  {
-    href: './network-devices-and-ethernet/',
-    title: '네트워크 장치는 패킷을 어떻게 전달하는가: L2 스위치부터 L7 로드밸런서까지',
-  },
-  {
-    href: './wired-lan-and-wifi/',
-    title: '유선 LAN과 Wi-Fi는 전송 매체를 어떻게 공유하는가',
+    title: '3.2 IP·MAC 주소와 ARP·RARP',
   },
   {
     href: './ipv4-ipv6-addressing/',
-    title: 'IPv4와 IPv6 주소는 어떻게 읽는가: 이진수와 주소 표현',
+    title: '3.3 IPv4와 IPv6 주소 표현 — 이진수부터 헤더 차이까지',
   },
   {
     href: './classful-cidr-subnetting-nat/',
-    title: '클래스풀에서 CIDR과 NAT까지: IPv4 주소 부족을 다루는 방법',
+    title: '3.4 클래스풀·CIDR·서브네팅과 NAT',
+  },
+  {
+    href: './network-devices-and-ethernet/',
+    title: '4.1 계층별 네트워크 장치와 이더넷 — 스위치·라우터·로드밸런서',
+  },
+  {
+    href: './wired-lan-and-wifi/',
+    title: '5.1 유선 LAN과 Wi-Fi — 케이블·CSMA/CD·CSMA/CA·주파수',
   },
   {
     href: './http-messages-and-http-1/',
-    title: 'HTTP 메시지와 HTTP/1.x: 헤더·연결 재사용·HOL',
+    title: '6.1 HTTP 메시지와 HTTP/1.x — 헤더·지속 연결·HOL',
   },
   {
     href: './http-2-and-http-3/',
-    title: 'HTTP/2와 HTTP/3: 멀티플렉싱과 HOL의 변화',
-  },
-  {
-    href: './https-cryptography-and-certificates/',
-    title: 'HTTPS 암호화와 인증서: 기밀성·키 합의·서버 인증',
-  },
-  {
-    href: './https-tls-1-3-handshake/',
-    title: 'TLS 1.3 핸드셰이크는 연결 키를 어떻게 만드는가',
-  },
-  {
-    href: './browser-storage-and-cookies/',
-    title:
-      '브라우저 저장소는 무엇이 다른가: 로컬스토리지·세션스토리지·쿠키 비교',
-  },
-  {
-    href: './session-vs-token-authentication/',
-    title: '로그인 상태는 어디에 저장되는가: 세션 인증과 토큰 인증 비교',
+    title: '6.2 HTTP/2와 HTTP/3 — 멀티플렉싱과 HOL의 변화',
   },
   {
     href: './http-methods-status-and-idempotency/',
-    title: 'HTTP 요청은 무엇을 뜻하는가: 메서드·상태 코드·멱등성',
+    title: '6.3 HTTP 메서드·상태 코드와 멱등성',
   },
   {
     href: './rest-api/',
-    title: 'REST API는 리소스를 어떻게 표현하고 연결하는가',
-  },
-  {
-    href: './traffic-overload-and-bottlenecks/',
-    title: '트래픽이 늘어 응답이 느려질 때 무엇부터 확인하는가',
-  },
-  {
-    href: './circuit-breaker-and-failure-isolation/',
-    title: '느린 의존성은 어떻게 격리하는가: 서킷 브레이커와 연쇄 장애',
-  },
-  {
-    href: './browser-security-boundaries/',
-    title: '브라우저 보안 경계: CORS·XSS·CSRF는 무엇이 다른가',
+    title: '6.4 REST API — 리소스·표현·아키텍처 제약',
   },
   {
     href: './browser-rendering/',
-    title: '브라우저 렌더링: HTML에서 화면까지',
+    title: '7.1 브라우저 렌더링 — HTML에서 화면까지',
   },
   {
     href: './url-to-screen/',
-    title: '주소 입력부터 화면까지: DNS·연결·요청·렌더링 이어 보기',
+    title: '7.2 주소 입력부터 화면까지 — DNS 조회·연결·렌더링',
+  },
+  {
+    href: './browser-storage-and-cookies/',
+    title: '8.1 브라우저 저장소와 캐시 — 로컬스토리지·세션스토리지·쿠키',
+  },
+  {
+    href: './session-vs-token-authentication/',
+    title: '9.1 세션 인증과 토큰 인증 — Access·Refresh Token 비교',
+  },
+  {
+    href: './https-cryptography-and-certificates/',
+    title: '10.1 HTTPS 암호화와 인증서 — 기밀성·키 합의·서버 인증',
+  },
+  {
+    href: './https-tls-1-3-handshake/',
+    title: '10.2 TLS 1.3 핸드셰이크 — 키 파생과 0-RTT',
+  },
+  {
+    href: './browser-security-boundaries/',
+    title: '10.3 브라우저 보안 경계 — CORS·XSS·CSRF',
+  },
+  {
+    href: './traffic-overload-and-bottlenecks/',
+    title: '11.1 서버 과부하 진단과 완화 — 모니터링·캐시·블랙스완 대비',
+  },
+  {
+    href: './circuit-breaker-and-failure-isolation/',
+    title: '11.2 서킷 브레이커와 장애 격리 — 연쇄 장애와 Resilience4j',
   },
 ];
+const stripHtml = (value) => value.replace(/<[^>]+>/g, '').trim();
+
+const networkGroupHeadings = [
+  ...networkMain[1].matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g),
+].map(([, heading]) => stripHtml(heading));
+
+if (
+  JSON.stringify(networkGroupHeadings) !== JSON.stringify(expectedNetworkGroups)
+) {
+  throw new Error(
+    `network hub <main> group headings do not match the expected 11 groups: ${JSON.stringify(networkGroupHeadings)}`,
+  );
+}
+
 const networkLinks = [
   ...networkMain[1].matchAll(
     /<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
@@ -299,6 +326,61 @@ if (JSON.stringify(networkLinks) !== JSON.stringify(expectedNetworkLinks)) {
   throw new Error(
     `network hub <main> links do not match the expected order: ${JSON.stringify(networkLinks)}`,
   );
+}
+
+const expectedSidebarNetworkLinks = expectedNetworkLinks.map(
+  ({ href, title }) => ({
+    href: `/study/network/${href.slice(2)}`,
+    title,
+  }),
+);
+
+for (const pagePath of [
+  'study/network/index.html',
+  'study/network/url-to-screen/index.html',
+]) {
+  const html = await readFile(new URL(pagePath, distUrl), 'utf8');
+  const sidebarMatch = html.match(
+    /<div id="starlight__sidebar"[\s\S]*?<\/nav>/,
+  );
+  if (!sidebarMatch) {
+    throw new Error(`${pagePath} is missing its Starlight sidebar markup`);
+  }
+  const sidebarHtml = sidebarMatch[0];
+  const networkMarker = sidebarHtml.indexOf('href="/study/network/"');
+  if (networkMarker === -1) {
+    throw new Error(`${pagePath} sidebar is missing /study/network/ hub link`);
+  }
+  const springMarker = sidebarHtml.indexOf('>Spring<', networkMarker);
+  const networkSidebar =
+    springMarker === -1
+      ? sidebarHtml.slice(networkMarker)
+      : sidebarHtml.slice(networkMarker, springMarker);
+
+  const sidebarGroups = [
+    ...networkSidebar.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/g),
+  ].map(([, summary]) => stripHtml(summary));
+
+  if (JSON.stringify(sidebarGroups) !== JSON.stringify(expectedNetworkGroups)) {
+    throw new Error(
+      `${pagePath} sidebar topic groups do not match expected 11 groups: ${JSON.stringify(sidebarGroups)}`,
+    );
+  }
+
+  const sidebarArticleLinks = [
+    ...networkSidebar.matchAll(
+      /<a\b[^>]*\bhref="(\/study\/network\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/g,
+    ),
+  ].map(([, href, title]) => ({ href, title: stripHtml(title) }));
+
+  if (
+    JSON.stringify(sidebarArticleLinks) !==
+    JSON.stringify(expectedSidebarNetworkLinks)
+  ) {
+    throw new Error(
+      `${pagePath} sidebar network article links do not match expected 26 articles: ${JSON.stringify(sidebarArticleLinks)}`,
+    );
+  }
 }
 
 const article = await readFile(

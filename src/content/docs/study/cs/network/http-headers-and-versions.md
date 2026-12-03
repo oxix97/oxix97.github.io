@@ -1,5 +1,5 @@
 ---
-title: "14. HTTP 메시지와 HTTP/1.x: 헤더·연결 재사용·HOL"
+title: "6.1 HTTP 메시지와 HTTP/1.x — 헤더·지속 연결·HOL"
 description: HTTP 메시지의 구조와 HTTP/1.0·1.1의 연결 처리, 파이프라이닝의 HOL을 정리합니다.
 slug: study/network/http-messages-and-http-1
 contentType: study
@@ -132,4 +132,4 @@ HTTP/1.0의 기본 동작은 응답 뒤 연결을 닫는 것이고 HTTP/1.1은 �
 - [RFC 9293: TCP — 연결 수립과 바이트 순서](https://www.rfc-editor.org/rfc/rfc9293.html)
 - [RFC 4648 §4: Base64 인코딩](https://www.rfc-editor.org/rfc/rfc4648.html#section-4)
 
-이전: [클래스풀에서 CIDR과 NAT까지: IPv4 주소 부족을 다루는 방법](/study/network/classful-cidr-subnetting-nat/) · [연재 목록](/study/network/) · 다음: [HTTP/2와 HTTP/3: 멀티플렉싱과 HOL의 변화](/study/network/http-2-and-http-3/)
+이전: [5.1 유선 LAN과 Wi-Fi — 케이블·CSMA/CD·CSMA/CA·주파수](/study/network/wired-lan-and-wifi/) · [연재 목록](/study/network/) · 다음: [6.2 HTTP/2와 HTTP/3 — 멀티플렉싱과 HOL의 변화](/study/network/http-2-and-http-3/)

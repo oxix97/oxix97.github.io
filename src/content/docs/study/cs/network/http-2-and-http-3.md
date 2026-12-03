@@ -1,5 +1,5 @@
 ---
-title: "15. HTTP/2와 HTTP/3: 멀티플렉싱과 HOL의 변화"
+title: "6.2 HTTP/2와 HTTP/3 — 멀티플렉싱과 HOL의 변화"
 description: HTTP/2의 TCP 스트림과 HTTP/3의 QUIC 스트림이 HOL을 다루는 방식을 비교합니다.
 slug: study/network/http-2-and-http-3
 contentType: study
@@ -212,4 +212,4 @@ HTTP/2 스트림은 TCP 연결의 순서 보장을 공유해 세그먼트 손실
 - [Chrome: Remove HTTP/2 Server Push](https://developer.chrome.com/blog/removing-push)
 - [RFC 8297: 103 Early Hints](https://www.rfc-editor.org/rfc/rfc8297.html)
 
-이전: [HTTP 메시지와 HTTP/1.x: 헤더·연결 재사용·HOL](/study/network/http-messages-and-http-1/) · [연재 목록](/study/network/) · 다음: [HTTPS 암호화와 인증서: 기밀성·키 합의·서버 인증](/study/network/https-cryptography-and-certificates/)
+이전: [6.1 HTTP 메시지와 HTTP/1.x — 헤더·지속 연결·HOL](/study/network/http-messages-and-http-1/) · [연재 목록](/study/network/) · 다음: [6.3 HTTP 메서드·상태 코드와 멱등성](/study/network/http-methods-status-and-idempotency/)

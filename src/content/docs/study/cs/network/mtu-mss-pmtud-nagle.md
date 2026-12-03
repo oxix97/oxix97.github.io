@@ -1,5 +1,5 @@
 ---
-title: "06. MTU·MSS·PMTUD와 네이글 알고리즘"
+title: "2.3 MTU·MSS·PMTUD와 네이글 알고리즘"
 description: 패킷 크기 한도와 경로 탐색, 작은 TCP 쓰기를 모으는 네이글 알고리즘을 정리합니다.
 slug: study/network/mtu-mss-pmtud-nagle
 contentType: study
@@ -93,4 +93,4 @@ MTU는 링크에서 전달할 IP 패킷 전체 크기의 상한입니다. MSS는
 - [RFC 8899: Packetization Layer Path MTU Discovery for Datagram Transports](https://www.rfc-editor.org/rfc/rfc8899)
 - [RFC 896: Congestion Control in IP/TCP Internetworks](https://www.rfc-editor.org/rfc/rfc896)
 
-이전: [TCP와 UDP는 오류를 어떻게 다루는가: 신뢰성·체크섬·CRC](/study/network/tcp-udp-checksums-crc/) · [연재 목록](/study/network/) · 다음: [TCP 연결의 생명주기: 3-way에서 TIME_WAIT까지](/study/network/tcp-connection-lifecycle/)
+이전: [2.2 TCP와 UDP — 신뢰성·체크섬·CRC](/study/network/tcp-udp-checksums-crc/) · [연재 목록](/study/network/) · 다음: [2.4 TCP 연결 생명주기 — 3-way에서 TIME_WAIT까지](/study/network/tcp-connection-lifecycle/)

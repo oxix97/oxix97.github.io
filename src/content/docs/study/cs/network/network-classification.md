@@ -1,5 +1,5 @@
 ---
-title: "03. 유니캐스트부터 WAN까지: 네트워크를 구분하는 두 가지 기준"
+title: "1.3 네트워크 분류 — 유니캐스트부터 WAN까지"
 description: 전달 대상과 통신 범위라는 독립적인 기준으로 네트워크를 분류하고, 백엔드 통신 사례에 적용합니다.
 slug: study/network/network-classification
 contentType: study
@@ -164,4 +164,4 @@ LAN·MAN·WAN은 수신자 수가 아니라 네트워크의 지리적·운영적
 - [RFC 919: Broadcasting Internet Datagrams](https://www.rfc-editor.org/rfc/rfc919)
 - [RFC 4291: IP Version 6 Addressing Architecture](https://www.rfc-editor.org/rfc/rfc4291)
 
-이전: [연결 구조가 장애 범위를 결정한다: 네트워크 토폴로지와 병목 분석](/study/network/topology-and-bottlenecks/) · [연재 목록](/study/network/) · 다음: [TCP/IP 4계층은 데이터를 어떻게 전달하는가](/study/network/tcp-ip-layers-and-encapsulation/)
+이전: [1.2 네트워크 토폴로지와 병목](/study/network/topology-and-bottlenecks/) · [연재 목록](/study/network/) · 다음: [2.1 TCP/IP 4계층과 캡슐화 — PDU와 OSI 7계층](/study/network/tcp-ip-layers-and-encapsulation/)

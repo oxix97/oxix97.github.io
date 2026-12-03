@@ -1,5 +1,5 @@
 ---
-title: "05. TCP와 UDP는 오류를 어떻게 다루는가: 신뢰성·체크섬·CRC"
+title: "2.2 TCP와 UDP — 신뢰성·체크섬·CRC"
 description: TCP와 UDP의 전송 보장을 비교하고 체크섬과 CRC가 오류를 검출하는 범위를 정리합니다.
 slug: study/network/tcp-udp-checksums-crc
 contentType: study
@@ -87,4 +87,4 @@ Ethernet FCS는 한 링크의 프레임을 검사하고 라우터를 지나 다�
 - [RFC 1071: Computing the Internet Checksum](https://www.rfc-editor.org/rfc/rfc1071)
 - [IEEE 802.3 Ethernet Working Group](https://www.ieee802.org/3/)
 
-이전: [TCP/IP 4계층은 데이터를 어떻게 전달하는가](/study/network/tcp-ip-layers-and-encapsulation/) · [연재 목록](/study/network/) · 다음: [MTU·MSS·PMTUD와 네이글 알고리즘](/study/network/mtu-mss-pmtud-nagle/)
+이전: [2.1 TCP/IP 4계층과 캡슐화 — PDU와 OSI 7계층](/study/network/tcp-ip-layers-and-encapsulation/) · [연재 목록](/study/network/) · 다음: [2.3 MTU·MSS·PMTUD와 네이글 알고리즘](/study/network/mtu-mss-pmtud-nagle/)

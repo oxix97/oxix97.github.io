@@ -1,5 +1,5 @@
 ---
-title: "18. 브라우저 저장소는 무엇이 다른가: 로컬스토리지·세션스토리지·쿠키 비교"
+title: "8.1 브라우저 저장소와 캐시 — 로컬스토리지·세션스토리지·쿠키"
 description: 로컬스토리지와 세션스토리지, 쿠키의 저장 범위와 수명, 서버 전송 방식을 비교하고 HTTP 캐시와의 차이를 정리합니다.
 slug: study/network/browser-storage-and-cookies
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 18
+  order: 20
 ---
 
 로컬스토리지, 세션스토리지, 쿠키는 모두 브라우저에 값을 남기지만 수명과 전달 방식은 다르다. 데이터가 살아 있는 시간과 공유 범위, 서버로 전송되는 방식을 기준으로 구분한다.
@@ -140,7 +140,7 @@ Cookie: sessionId=a8f3d1
 
 쿠키는 클라이언트 스크립트에서도 설정할 수 있지만, 그렇게 만든 쿠키에는 `HttpOnly`를 붙일 수 없다. 인증 세션처럼 스크립트 접근을 막아야 하는 값은 서버가 `Set-Cookie`로 설정하는 편이 맞다.
 
-RFC 10025의 처리 알고리즘은 쿠키 이름과 값의 합이 4096 octet을 넘으면 해당 쿠키를 무시하도록 정한다. 쿠키는 조건에 맞는 요청마다 전송되므로 큰 데이터를 보관할수록 요청 비용도 늘어난다.
+IETF의 최신 공개 쿠키 개정 초안(`draft-ietf-httpbis-rfc6265bis-22`, Final Approval Pending)은 §5.6 및 §5.7 단계 4에서 쿠키 이름과 값의 합이 4096 octet을 넘으면 해당 쿠키를 무시하도록 정한다. 쿠키는 조건에 맞는 요청마다 전송되므로 큰 데이터를 보관할수록 요청 비용도 늘어난다.
 
 **서버가 요청마다 확인해야 하는 작은 상태에는 쿠키가 맞다. 요청과 무관한 클라이언트 데이터를 담으면 매번 전송 비용만 늘어난다.**
 
@@ -211,7 +211,8 @@ Web Storage는 애플리케이션이 문자열 키와 값을 직접 읽고 쓰�
 - [웹브라우저의 캐시 #6. 로컬스토리지, 세션스토리지, 쿠키의 공통점과 차이점 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=140839)
 - [WHATWG HTML Standard: Web storage](https://html.spec.whatwg.org/multipage/webstorage.html)
 - [WHATWG Storage Standard](https://storage.spec.whatwg.org/)
-- [RFC 10025: Cookies: HTTP State Management Mechanism](https://www.rfc-editor.org/info/rfc10025)
+- [RFC 6265: HTTP State Management Mechanism](https://www.rfc-editor.org/rfc/rfc6265.html)
+- [IETF Internet-Draft: Cookies: HTTP State Management Mechanism (draft-ietf-httpbis-rfc6265bis-22 §5.6, Final Approval Pending)](https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis-22#section-5.6)
 - [RFC 9111: HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111)
 
-이전: [TLS 1.3 핸드셰이크는 연결 키를 어떻게 만드는가](/study/network/https-tls-1-3-handshake/) · [연재 목록](/study/network/) · 다음: [로그인 상태는 어디에 저장되는가: 세션 인증과 토큰 인증 비교](/study/network/session-vs-token-authentication/)
+이전: [7.2 주소 입력부터 화면까지 — DNS 조회·연결·렌더링](/study/network/url-to-screen/) · [연재 목록](/study/network/) · 다음: [9.1 세션 인증과 토큰 인증 — Access·Refresh Token 비교](/study/network/session-vs-token-authentication/)

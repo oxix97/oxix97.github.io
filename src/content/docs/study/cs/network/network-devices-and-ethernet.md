@@ -1,5 +1,5 @@
 ---
-title: "10. 네트워크 장치는 패킷을 어떻게 전달하는가: L2 스위치부터 L7 로드밸런서까지"
+title: "4.1 계층별 네트워크 장치와 이더넷 — 스위치·라우터·로드밸런서"
 description: 같은 LAN과 외부 네트워크의 전달 경로를 비교하며 스위치·라우터·로드밸런서와 이더넷 프레임의 역할을 정리합니다.
 slug: study/network/network-devices-and-ethernet
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 10
+  order: 12
 ---
 
 Spring Boot 서버가 실행 중이어도 사용자의 요청이 서버에 도달하지 못할 수 있다. 요청이 지나가는 장치마다 어떤 정보를 보고 전달을 결정하는지 알면 문제를 조사할 위치를 나눌 수 있다.
@@ -163,4 +163,4 @@ L2 스위치는 MAC 주소 테이블을 이용해 같은 링크 영역의 프레
 - [AWS: Health checks for Application Load Balancer target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html)
 - [AWS: What is a Network Load Balancer?](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html)
 
-이전: [IP 주소를 알면 MAC 주소는 어떻게 찾는가: ARP와 RARP](/study/network/ip-mac-arp-rarp/) · [연재 목록](/study/network/) · 다음: [유선 LAN과 Wi-Fi는 전송 매체를 어떻게 공유하는가](/study/network/wired-lan-and-wifi/)
+이전: [3.4 클래스풀·CIDR·서브네팅과 NAT](/study/network/classful-cidr-subnetting-nat/) · [연재 목록](/study/network/) · 다음: [5.1 유선 LAN과 Wi-Fi — 케이블·CSMA/CD·CSMA/CA·주파수](/study/network/wired-lan-and-wifi/)

@@ -1,5 +1,5 @@
 ---
-title: "07. TCP 연결의 생명주기: 3-way에서 TIME_WAIT까지"
+title: "2.4 TCP 연결 생명주기 — 3-way에서 TIME_WAIT까지"
 description: TCP의 연결 수립과 종료 과정에서 시퀀스 번호와 상태가 어떻게 바뀌며 TIME_WAIT이 왜 필요한지 정리합니다.
 slug: study/network/tcp-connection-lifecycle
 contentType: study
@@ -142,4 +142,4 @@ TIME_WAIT은 마지막 ACK가 유실되어 상대가 FIN을 재전송했을 때 
 - [RFC 2018: TCP Selective Acknowledgment Options](https://www.rfc-editor.org/rfc/rfc2018)
 - [RFC 6528: Defending against Sequence Number Attacks](https://www.rfc-editor.org/rfc/rfc6528)
 
-이전: [MTU·MSS·PMTUD와 네이글 알고리즘](/study/network/mtu-mss-pmtud-nagle/) · [연재 목록](/study/network/) · 다음: [라우터는 다음 경로를 어떻게 고르는가: 라우팅과 라우팅 테이블](/study/network/routing-and-routing-table/)
+이전: [2.3 MTU·MSS·PMTUD와 네이글 알고리즘](/study/network/mtu-mss-pmtud-nagle/) · [연재 목록](/study/network/) · 다음: [3.1 라우팅과 라우팅 테이블 — 최장 프리픽스 일치](/study/network/routing-and-routing-table/)

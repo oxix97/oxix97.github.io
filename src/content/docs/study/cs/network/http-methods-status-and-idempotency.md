@@ -1,5 +1,5 @@
 ---
-title: "20. HTTP 요청은 무엇을 뜻하는가: 메서드·상태 코드·멱등성"
+title: "6.3 HTTP 메서드·상태 코드와 멱등성"
 description: GET·POST·PUT·PATCH와 응답 상태의 의미를 구분하고 주문 API 재시도에서 멱등성이 필요한 이유를 정리합니다.
 slug: study/network/http-methods-status-and-idempotency
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 20
+  order: 16
 ---
 
 주문 API의 응답을 받기 전에 연결이 끊기면 같은 요청을 다시 보내도 될까? 이 질문에 답하려면 HTTP 메서드가 표현하는 의도와 서버가 실제로 보장하는 중복 방지를 나눠 봐야 한다. [HTTP/1 글](/study/network/http-messages-and-http-1/)과 [HTTP/2·3 글](/study/network/http-2-and-http-3/)이 메시지 전달 방식을 다뤘다면, 여기서는 메시지의 의미를 살핀다.
@@ -59,7 +59,218 @@ GET이 URL에만 데이터를 넣고 POST가 본문에만 데이터를 넣는다
 
 이 흐름은 HTTP가 POST에 자동으로 제공하는 보장이 아니라 애플리케이션 설계 예시다. 키의 유효 기간, 같은 키에 다른 본문이 왔을 때의 거절 방식, 동시 요청의 원자성, 최종 DB 제약 조건까지 정해야 한다. 결제처럼 외부 시스템이 끼면 그 시스템의 중복 처리 계약도 확인해야 한다.
 
+표준 문서에서도 HTTP 메서드 규칙과 재시도 키 계약의 지위를 구분한다. `RFC 9110` 9.2.2절은 메서드의 멱등성을 의도된 서버 상태 효과 기준으로 정의하며 `POST`를 기본 비멱등 메서드로 둔다. `Idempotency-Key` 헤더는 `RFC 9110`에 포함되지 않고, IETF HTTPAPI 작업 그룹의 표준화 초안(`draft-ietf-httpapi-idempotency-key-header-09`, 2026-11-21)에서 비멱등 요청 보호 규약으로 정리하고 있다. 아직 정식 RFC가 아닌 Internet-Draft 단계이므로, 서버가 키 누락(`400`), 본문 불일치(`422`), 처리 중 중복(`409`)을 어떻게 거절할지 API 계약으로 명시해야 한다.
+
 REST도 단순히 URL에 명사를 쓰는 규칙으로 끝나지 않는다. [REST API 글](/study/network/rest-api/)에서 정리한 리소스 식별과 제약 조건을 함께 보고, 표준 메서드의 의미와 응답 표현을 일관되게 사용하면 클라이언트와 중간 장치가 요청을 이해하기 쉬워진다. 특정 API가 REST라고 불리는지보다 **재시도와 캐시가 메서드의 의미를 어기지 않는지** 먼저 확인한다.
+
+### 로컬 모의 서버로 멱등 키 흐름 검증하기
+
+외부 패키지 없이 Node.js 22+ 표준 내장 모듈(`node:http`, `node:crypto`)만으로 `127.0.0.1` loopback 모의 주문 서버를 띄워 멱등 키 상태 전이를 확인할 수 있다. 아래 표는 `POST /orders`로 요청이 들어왔을 때 서버가 키 상태와 요청 본문 지문(SHA-256)을 보고 어떤 응답을 돌려주는지 정리한 기준이다.
+
+| 요청 상황 | 서버 판단 | 응답 코드와 결과 |
+| --- | --- | --- |
+| `Idempotency-Key` 누락 | 필수 키 없음 | `400 Bad Request` |
+| 처음 보는 키 | `IN_PROGRESS`로 선점 후 주문 생성, `COMPLETED`와 응답 저장 | `201 Created`, `Location` 반환 |
+| 완료 후 같은 키 + 같은 본문 | 지문 일치 및 `COMPLETED` 확인, 주문 추가 없음 | 저장된 `201 Created`와 같은 `orderId` 재반환 |
+| 같은 키 + 다른 본문 | 저장된 요청 지문과 불일치 | `422 Unprocessable Content` |
+| 처리 중(`IN_PROGRESS`) 같은 키 중복 | 선행 요청이 아직 끝나지 않음 | `409 Conflict` |
+
+초안 `-09`는 `Idempotency-Key` 헤더에 HTTP Structured Fields(RFC 9651) 문자열 문법을 사용한다. 아래 실습 서버는 상태 전이에 집중하도록 비어 있지 않은 헤더 문자열을 그대로 비교한다. 재전송 응답에 붙는 `Idempotency-Replayed: true` 역시 초안의 필수 헤더가 아니라, 저장된 결과를 돌려받았는지 눈으로 확인하기 위해 넣은 표시다.
+
+```js
+// idempotency-order-server.mjs
+import { createHash, randomUUID } from 'node:crypto';
+import { createServer } from 'node:http';
+
+const MAX_BODY_BYTES = 16 * 1024;
+const orders = [];
+const idempotencyStore = new Map();
+
+function sendJson(res, statusCode, body, extraHeaders = {}) {
+  res.writeHead(statusCode, {
+    'Content-Type': 'application/json; charset=utf-8',
+    ...extraHeaders,
+  });
+  res.end(JSON.stringify(body));
+}
+
+async function readJsonBody(req) {
+  const chunks = [];
+  let totalBytes = 0;
+  for await (const chunk of req) {
+    totalBytes += chunk.length;
+    if (totalBytes > MAX_BODY_BYTES) {
+      const error = new Error('Payload too large');
+      error.code = 'BODY_TOO_LARGE';
+      throw error;
+    }
+    chunks.push(chunk);
+  }
+  const raw = Buffer.concat(chunks).toString('utf8');
+  if (!raw) return null;
+  return JSON.parse(raw);
+}
+
+function createFingerprint(pathname, item, quantity) {
+  const canonical = JSON.stringify({ method: 'POST', pathname, item, quantity });
+  return createHash('sha256').update(canonical).digest('hex');
+}
+
+const server = createServer(async (req, res) => {
+  const url = new URL(req.url ?? '/', 'http://127.0.0.1');
+
+  if (req.method === 'GET' && url.pathname === '/orders') {
+    return sendJson(res, 200, { count: orders.length, orders });
+  }
+
+  if (req.method !== 'POST' || url.pathname !== '/orders') {
+    return sendJson(res, 404, { error: 'Not Found' });
+  }
+
+  const rawKey = req.headers['idempotency-key'];
+  const key = typeof rawKey === 'string' ? rawKey.trim() : '';
+  if (!key) {
+    return sendJson(res, 400, { error: 'Idempotency-Key header is required' });
+  }
+
+  let payload;
+  try {
+    payload = await readJsonBody(req);
+  } catch (error) {
+    if (error && error.code === 'BODY_TOO_LARGE') {
+      return sendJson(res, 413, { error: 'Request body exceeds 16 KiB limit' });
+    }
+    return sendJson(res, 400, { error: 'Invalid JSON body' });
+  }
+
+  if (
+    !payload ||
+    typeof payload !== 'object' ||
+    Array.isArray(payload) ||
+    typeof payload.item !== 'string' ||
+    !payload.item.trim() ||
+    !Number.isInteger(payload.quantity) ||
+    payload.quantity <= 0
+  ) {
+    return sendJson(res, 400, {
+      error: 'item and positive integer quantity are required',
+    });
+  }
+
+  const item = payload.item.trim();
+  const { quantity } = payload;
+  const fingerprint = createFingerprint(url.pathname, item, quantity);
+  const existing = idempotencyStore.get(key);
+
+  if (existing) {
+    if (existing.fingerprint !== fingerprint) {
+      return sendJson(res, 422, {
+        error: 'Idempotency-Key was already used with a different payload',
+      });
+    }
+    if (existing.state === 'IN_PROGRESS') {
+      return sendJson(res, 409, {
+        error: 'A request with this Idempotency-Key is currently in progress',
+      });
+    }
+    return sendJson(res, existing.statusCode, existing.body, {
+      Location: existing.location,
+      'Idempotency-Replayed': 'true',
+    });
+  }
+
+  idempotencyStore.set(key, { state: 'IN_PROGRESS', fingerprint });
+
+  try {
+    const delayMs = Math.min(
+      Math.max(Number(url.searchParams.get('delayMs') ?? 0) || 0, 0),
+      3000,
+    );
+    if (delayMs > 0) {
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
+    }
+
+    const order = {
+      orderId: `ord_${randomUUID().slice(0, 8)}`,
+      item,
+      quantity,
+    };
+    orders.push(order);
+
+    const location = `/orders/${order.orderId}`;
+    idempotencyStore.set(key, {
+      state: 'COMPLETED',
+      fingerprint,
+      statusCode: 201,
+      location,
+      body: order,
+    });
+
+    return sendJson(res, 201, order, { Location: location });
+  } catch {
+    idempotencyStore.delete(key);
+    return sendJson(res, 500, { error: 'Failed to create order' });
+  }
+});
+
+const port = Number(process.env.PORT ?? 3000);
+server.listen(port, '127.0.0.1', () => {
+  const address = server.address();
+  const boundPort = typeof address === 'object' && address ? address.port : port;
+  console.log(`Mock order server listening on http://127.0.0.1:${boundPort}`);
+});
+```
+
+핵심은 키 조회(`idempotencyStore.get`)와 `IN_PROGRESS` 선점(`idempotencyStore.set`) 사이에 비동기 대기를 두지 않는 점이다. 선행 요청이 주문을 만드는 동안 같은 키가 다시 도착하면 `409 Conflict`로 거절한다. 완료 뒤에 같은 키로 다른 수량을 보내면 지문 불일치로 `422 Unprocessable Content`를 돌려준다.
+
+위 파일을 저장해 실행한 뒤, 다른 터미널에서 여섯 단계의 `curl` 요청으로 성공·재전송·거절 흐름을 차례대로 확인한다. 마지막 `GET /orders`에서 재전송과 거절 요청을 제외한 총 2건(`order-req-001`, `order-req-002`)만 남는지 확인한다.
+
+```sh
+# 1. 로컬 모의 서버 실행 (다른 터미널에서 유지)
+node idempotency-order-server.mjs
+
+# 2. 키 누락 → 400 Bad Request
+curl -i -X POST http://127.0.0.1:3000/orders \
+  -H 'Content-Type: application/json' \
+  -d '{"item":"keyboard","quantity":1}'
+
+# 3. 최초 주문 생성 → 201 Created (Location과 orderId 반환)
+curl -i -X POST http://127.0.0.1:3000/orders \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-req-001' \
+  -d '{"item":"keyboard","quantity":1}'
+
+# 4. 완료 후 같은 키 + 같은 본문 재전송 → 201 Created (Idempotency-Replayed: true, 같은 orderId)
+curl -i -X POST http://127.0.0.1:3000/orders \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-req-001' \
+  -d '{"item":"keyboard","quantity":1}'
+
+# 5. 같은 키 + 다른 본문 재전송 → 422 Unprocessable Content
+curl -i -X POST http://127.0.0.1:3000/orders \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-req-001' \
+  -d '{"item":"keyboard","quantity":2}'
+
+# 6. 처리 중 중복 도착 → 첫 요청은 201 Created, 동시 요청은 409 Conflict
+curl -i -X POST 'http://127.0.0.1:3000/orders?delayMs=400' \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-req-002' \
+  -d '{"item":"mouse","quantity":1}' &
+sleep 0.1
+curl -i -X POST http://127.0.0.1:3000/orders \
+  -H 'Content-Type: application/json' \
+  -H 'Idempotency-Key: order-req-002' \
+  -d '{"item":"mouse","quantity":1}'
+wait
+
+# 7. 저장된 주문 수 확인 → count가 2인지 확인
+curl -s http://127.0.0.1:3000/orders
+```
+
+이 모의 서버는 단일 프로세스의 메모리 `Map`만 쓰므로 운영 저장소의 경계를 함께 짚어야 한다. 프로세스가 재시작되면 키 기록이 사라지고, 서버 인스턴스가 여러 대일 때는 다른 인스턴스가 선점 상태를 알지 못해 중복 주문이 생길 수 있다. 키를 전역 문자열 하나로만 두면 서로 다른 사용자나 클라이언트가 우연히 같은 키를 보낼 때 충돌할 위험도 남는다.
+
+그래서 실제 서비스에서는 저장 범위와 수명을 업무 설계에 포함해야 한다. 키는 **사용자·클라이언트 식별자, 엔드포인트, `Idempotency-Key`를 묶은 복합 스코프**로 분리한다. 저장소도 단일 프로세스 메모리 대신 Redis의 원자적 선점이나 RDBMS의 유니크 제약을 주문 테이블 트랜잭션과 함께 써야 한다. 저장된 키와 응답을 영원히 쌓아 둘 수는 없으므로, 재시도 허용 시간에 맞춘 보관 만료 시간(TTL)도 함께 정한다.
 
 ## 장점과 한계
 
@@ -87,6 +298,7 @@ PUT은 지정한 리소스의 상태를 요청 표현으로 교체하려는 메�
 - [ ] 응답 상태 코드와 서버의 실제 업무 처리 여부를 구분할 수 있다.
 - [ ] 멱등성이 동일 응답이나 부수 효과 제로를 뜻하지 않음을 설명할 수 있다.
 - [ ] 주문 POST의 응답이 유실됐을 때 중복 방지 흐름을 설계할 수 있다.
+- [ ] `Idempotency-Key` 재전송에서 동일 본문 재응답(`201`), 본문 불일치(`422`), 처리 중 중복(`409`)의 차이와 메모리 저장소의 한계를 설명할 수 있다.
 
 ## 참고 자료
 
@@ -97,5 +309,6 @@ PUT은 지정한 리소스의 상태를 요청 표현으로 교체하려는 메�
 - [HTTP 멱등성과 API 실습 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=222648)
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 - [RFC 5789: PATCH Method for HTTP](https://www.rfc-editor.org/rfc/rfc5789)
+- [IETF Internet-Draft: The Idempotency-Key HTTP Header Field (-09, 2026-11-21)](https://datatracker.ietf.org/doc/html/draft-ietf-httpapi-idempotency-key-header-09)
 
-이전: [로그인 상태는 어디에 저장되는가: 세션 인증과 토큰 인증 비교](/study/network/session-vs-token-authentication/) · [연재 목록](/study/network/) · 다음: [REST API는 리소스를 어떻게 표현하고 연결하는가](/study/network/rest-api/)
+이전: [6.2 HTTP/2와 HTTP/3 — 멀티플렉싱과 HOL의 변화](/study/network/http-2-and-http-3/) · [연재 목록](/study/network/) · 다음: [6.4 REST API — 리소스·표현·아키텍처 제약](/study/network/rest-api/)

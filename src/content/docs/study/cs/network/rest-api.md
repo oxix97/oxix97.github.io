@@ -1,5 +1,5 @@
 ---
-title: "21. REST API는 리소스를 어떻게 표현하고 연결하는가"
+title: "6.4 REST API — 리소스·표현·아키텍처 제약"
 description: REST의 제약과 HTTP 리소스·표현·메서드를 연결해 API 설계 기준을 정리합니다.
 slug: study/network/rest-api
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 21
+  order: 17
 ---
 
 API 경로에 명사를 쓰는 것만으로 REST를 설명하기는 어렵다. 리소스와 표현, HTTP의 표준 의미가 어떤 제약 아래 함께 동작하는지 정리한다.
@@ -76,4 +76,4 @@ URI는 대상 리소스를 식별하고 HTTP 메서드는 그 대상에 요청�
 - [Roy T. Fielding, Architectural Styles and the Design of Network-based Software Architectures](https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm)
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110)
 
-이전: [HTTP 요청은 무엇을 뜻하는가: 메서드·상태 코드·멱등성](/study/network/http-methods-status-and-idempotency/) · [연재 목록](/study/network/) · 다음: [트래픽이 늘어 응답이 느려질 때 무엇부터 확인하는가](/study/network/traffic-overload-and-bottlenecks/)
+이전: [6.3 HTTP 메서드·상태 코드와 멱등성](/study/network/http-methods-status-and-idempotency/) · [연재 목록](/study/network/) · 다음: [7.1 브라우저 렌더링 — HTML에서 화면까지](/study/network/browser-rendering/)

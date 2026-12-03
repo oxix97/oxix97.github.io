@@ -1,5 +1,5 @@
 ---
-title: "17. TLS 1.3 핸드셰이크는 연결 키를 어떻게 만드는가"
+title: "10.2 TLS 1.3 핸드셰이크 — 키 파생과 0-RTT"
 description: TLS 1.3이 키를 합의하고 서버를 인증해 암호화된 연결을 시작하는 흐름을 정리합니다.
 slug: study/network/https-tls-1-3-handshake
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 17
+  order: 23
 ---
 
 TLS 핸드셰이크를 메시지 이름만 외우면 암호화 키와 서버 인증이 어떻게 결합하는지 설명하기 어렵다. 클라이언트와 서버가 합의하는 정보, 인증서 검증, 트래픽 키 파생을 한 흐름으로 정리한다. 대칭키·공개키·인증서의 기본 역할은 [앞 글](/study/network/https-cryptography-and-certificates/)에서 먼저 확인할 수 있다.
@@ -107,4 +107,4 @@ ECDHE는 통신 양쪽이 세션 공유 비밀을 계산하도록 돕고, 인증
 - [RFC 5280: Internet X.509 Public Key Infrastructure Certificate and CRL Profile](https://www.rfc-editor.org/rfc/rfc5280)
 - [RFC 9525: Service Identity in TLS](https://www.rfc-editor.org/rfc/rfc9525)
 
-이전: [HTTPS 암호화와 인증서: 기밀성·키 합의·서버 인증](/study/network/https-cryptography-and-certificates/) · [연재 목록](/study/network/) · 다음: [브라우저 저장소는 무엇이 다른가: 로컬스토리지·세션스토리지·쿠키 비교](/study/network/browser-storage-and-cookies/)
+이전: [10.1 HTTPS 암호화와 인증서 — 기밀성·키 합의·서버 인증](/study/network/https-cryptography-and-certificates/) · [연재 목록](/study/network/) · 다음: [10.3 브라우저 보안 경계 — CORS·XSS·CSRF](/study/network/browser-security-boundaries/)

@@ -59,7 +59,92 @@ export default defineConfig({
             { slug: 'study' },
             {
               label: 'CS',
-              items: [{ autogenerate: { directory: 'study/cs' } }],
+              items: [
+                { slug: 'study/cs' },
+                {
+                  label: 'design-pattern',
+                  items: [{ autogenerate: { directory: 'study/cs/design-pattern' } }],
+                },
+                {
+                  label: 'network',
+                  items: [
+                    { slug: 'study/network' },
+                    {
+                      label: '1. 네트워크 기초',
+                      items: [
+                        { slug: 'study/network/network-performance-metrics' },
+                        { slug: 'study/network/topology-and-bottlenecks' },
+                        { slug: 'study/network/network-classification' },
+                      ],
+                    },
+                    {
+                      label: '2. TCP/IP 및 OSI 계층',
+                      items: [
+                        { slug: 'study/network/tcp-ip-layers-and-encapsulation' },
+                        { slug: 'study/network/tcp-udp-checksums-crc' },
+                        { slug: 'study/network/mtu-mss-pmtud-nagle' },
+                        { slug: 'study/network/tcp-connection-lifecycle' },
+                      ],
+                    },
+                    {
+                      label: '3. IP 주소 체계 및 라우팅',
+                      items: [
+                        { slug: 'study/network/routing-and-routing-table' },
+                        { slug: 'study/network/ip-mac-arp-rarp' },
+                        { slug: 'study/network/ipv4-ipv6-addressing' },
+                        { slug: 'study/network/classful-cidr-subnetting-nat' },
+                      ],
+                    },
+                    {
+                      label: '4. 네트워크 장치',
+                      items: [{ slug: 'study/network/network-devices-and-ethernet' }],
+                    },
+                    {
+                      label: '5. 유선 및 무선 네트워크',
+                      items: [{ slug: 'study/network/wired-lan-and-wifi' }],
+                    },
+                    {
+                      label: '6. HTTP 및 REST API',
+                      items: [
+                        { slug: 'study/network/http-messages-and-http-1' },
+                        { slug: 'study/network/http-2-and-http-3' },
+                        { slug: 'study/network/http-methods-status-and-idempotency' },
+                        { slug: 'study/network/rest-api' },
+                      ],
+                    },
+                    {
+                      label: '7. DNS 및 브라우저 동작',
+                      items: [
+                        { slug: 'study/network/browser-rendering' },
+                        { slug: 'study/network/url-to-screen' },
+                      ],
+                    },
+                    {
+                      label: '8. 브라우저 저장소 및 캐싱',
+                      items: [{ slug: 'study/network/browser-storage-and-cookies' }],
+                    },
+                    {
+                      label: '9. 인증 및 인가',
+                      items: [{ slug: 'study/network/session-vs-token-authentication' }],
+                    },
+                    {
+                      label: '10. 네트워크 및 웹 보안',
+                      items: [
+                        { slug: 'study/network/https-cryptography-and-certificates' },
+                        { slug: 'study/network/https-tls-1-3-handshake' },
+                        { slug: 'study/network/browser-security-boundaries' },
+                      ],
+                    },
+                    {
+                      label: '11. 대규모 트래픽 대응',
+                      items: [
+                        { slug: 'study/network/traffic-overload-and-bottlenecks' },
+                        { slug: 'study/network/circuit-breaker-and-failure-isolation' },
+                      ],
+                    },
+                  ],
+                },
+              ],
             },
             {
               label: 'Spring',

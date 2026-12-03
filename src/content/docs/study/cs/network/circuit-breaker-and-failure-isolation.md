@@ -1,5 +1,5 @@
 ---
-title: "23. 느린 의존성은 어떻게 격리하는가: 서킷 브레이커와 연쇄 장애"
+title: "11.2 서킷 브레이커와 장애 격리 — 연쇄 장애와 Resilience4j"
 description: 외부 서비스의 지연이 호출 서비스를 소진시키는 흐름을 보고 서킷 브레이커와 Resilience4j로 격리하는 방법을 정리합니다.
 slug: study/network/circuit-breaker-and-failure-isolation
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 23
+  order: 26
 ---
 
 회원 서비스가 느려져도 장바구니 요청은 계속 도착한다. 응답을 기다리는 스레드가 쌓이면 처음에는 정상이던 호출 서비스도 새 요청을 처리하지 못할 수 있다. 외부 의존성의 실패가 어디까지 번지는지 살펴보고, 서킷 브레이커로 호출 경계를 보호하는 방법을 정리한다.
@@ -249,4 +249,4 @@ Resilience4j의 Spring Boot 스타터는 AOP를 사용하므로 메서드가 Spr
 - [Spring Boot: REST 클라이언트 호출](https://docs.spring.io/spring-boot/reference/io/rest-client.html)
 - [Resilience4j 2.4.0 릴리스 노트](https://github.com/resilience4j/resilience4j/releases/tag/v2.4.0)
 
-이전: [트래픽이 늘어 응답이 느려질 때 무엇부터 확인하는가](/study/network/traffic-overload-and-bottlenecks/) · [연재 목록](/study/network/) · 다음: [브라우저 보안 경계: CORS·XSS·CSRF는 무엇이 다른가](/study/network/browser-security-boundaries/)
+이전: [11.1 서버 과부하 진단과 완화 — 모니터링·캐시·블랙스완 대비](/study/network/traffic-overload-and-bottlenecks/) · [연재 목록](/study/network/)

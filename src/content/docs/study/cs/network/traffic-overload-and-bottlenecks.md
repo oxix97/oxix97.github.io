@@ -1,5 +1,5 @@
 ---
-title: "22. 트래픽이 늘어 응답이 느려질 때 무엇부터 확인하는가"
+title: "11.1 서버 과부하 진단과 완화 — 모니터링·캐시·블랙스완 대비"
 description: 지연·오류·자원 지표로 병목을 좁히고 분산, 제한, 차단, 캐시를 상황에 맞게 선택하는 순서를 정리합니다.
 slug: study/network/traffic-overload-and-bottlenecks
 contentType: study
@@ -9,7 +9,7 @@ series: CS 지식의 정석 - 네트워크
 topic: Network
 difficulty: intermediate
 sidebar:
-  order: 22
+  order: 25
 ---
 
 요청이 급증해 응답 시간이 늘었다면 서버를 바로 늘리는 것이 정답일까? 먼저 어느 구간에서 대기가 쌓이는지 확인해야 한다. [네트워크 성능 지표](/study/network/network-performance-metrics/)와 [토폴로지의 병목](/study/network/topology-and-bottlenecks/)을 바탕으로, 측정 결과를 대응 방법에 연결해 본다.
@@ -60,7 +60,19 @@ sidebar:
 
 이 방법들은 서로 다른 비용을 줄인다. 브라우저 캐시와 CDN은 원본 요청을, Redis 캐시는 반복 DB 작업을, 압축은 전송 바이트를 줄인다. 적용 뒤에는 원본 요청 수, DB 조회량, 응답 크기와 CPU 사용량을 다시 비교한다.
 
-서킷 브레이커는 느린 의존성 호출을 일시적으로 막고 제한된 시험 호출로 회복을 확인한다. 모든 오류를 무조건 숨기는 장치는 아니다. **서킷 브레이커는 의존성 호출 경계를 보호하고, 우아한 기능 축소는 서비스의 부가 작업을 줄인다.** 상태와 설정은 [23번 글](/study/network/circuit-breaker-and-failure-isolation/)에서 이어서 볼 수 있다.
+서킷 브레이커는 느린 의존성 호출을 일시적으로 막고 제한된 시험 호출로 회복을 확인한다. 모든 오류를 무조건 숨기는 장치는 아니다. **서킷 브레이커는 의존성 호출 경계를 보호하고, 우아한 기능 축소는 서비스의 부가 작업을 줄인다.** 상태와 설정은 [11.2 서킷 브레이커와 장애 격리 글](/study/network/circuit-breaker-and-failure-isolation/)에서 이어서 볼 수 있다.
+
+### 예측 범위를 넘는 급증과 블랙스완 대비
+
+자원 증설 방식도 한계를 알고 선택해야 한다. 단일 서버의 CPU·메모리 사양을 높이는 **수직 확장(Scale-up)**은 장비 상한과 교체 비용이 뚜렷하다. 인스턴스 수를 늘리는 **수평 확장(Scale-out)**과 자동 확장 역시 지표 감지, 새 인스턴스 기동, 애플리케이션 워밍업까지 수십 초에서 수 분의 반응 지연이 생기며, 여러 인스턴스가 공유하는 DB나 외부 API 병목은 자동으로 풀어 주지 못한다.
+
+여기서 이례적인 과부하를 다룰 때 **블랙스완(Black Swan)** 개념이 함께 거론된다. 블랙스완은 과거 경험만으로 사전 확률을 가늠하기 어렵지만 한 번 일어나면 파급력이 매우 큰 예외적 사건을 뜻한다. 서비스 운영에서는 정기 프로모션처럼 미리 예상할 수 있는 피크와 구분해, **평소 트래픽 추세나 사전 예측치를 훨씬 넘어서는 갑작스러운 외부 이슈 유입이나 연쇄 장애 상황**을 가리키는 맥락으로 쓴다.
+
+예측 범위를 넘는 급증은 발생 시점을 미리 맞히기 어려우므로 정적 용량 증설만으로 버티려 하면 안 된다. **예측 밖 급증에서는 진입부 보호, 핵심 기능 우선 보존, 사전 연습한 대응 절차를 함께 묶어야 시스템 전체 붕괴를 막을 수 있다.** 구체적으로는 세 가지 축으로 대비한다.
+
+- **진입부 요청 제한과 부하 흘리기(Rate Limiting · Load Shedding)**: 수용 한도를 넘은 요청은 서버 큐나 DB까지 밀어 넣지 않고 앞단에서 빠르게 거절해 정상 처리 중인 요청을 보호한다. 정해진 시간 안에 허용된 요청 빈도를 넘긴 경우에는 `429 Too Many Requests`를 반환하며, `Retry-After` 헤더는 필수가 아니라 재시도 대기 시간을 안내할 때 선택적으로 포함한다(RFC 6585 §4). 반대로 서버 자체의 일시적 과부하로 요청을 감당하기 어려울 때는 `503 Service Unavailable`로 부하를 흘리고, 이 경우에도 필요하면 `Retry-After`를 선택적으로 함께 보낼 수 있다(RFC 9110 §15.6.4).
+- **핵심 경로 격리와 우아한 기능 축소**: 앞서 정리한 우아한 기능 축소로 부가 작업을 끄고, 느려진 하위 의존성은 서킷 브레이커로 격리해 장애가 전체 서비스로 번지지 않게 막는다.
+- **한계 부하 테스트와 장애 대응 런북**: 평시에 시스템이 어느 지점에서 포화되는지 부하 테스트로 확인해 두고, 경보 확인·팀 간 연락·기능 축소·롤백 순서를 런북으로 미리 정리한다.
 
 장애 때 처음 대응 절차를 만들면 복구가 늦어진다. 감지 즉시 영향받는 서비스와 사용자 범위를 확인하고, 지표·로그·추적으로 원인을 좁힌다. 담당자에게 상황을 공유한 뒤 부하 제한, 부가 기능 중단, 롤백, 용량 확장처럼 원인에 맞는 완화 조치를 선택한다. 복구 후 사후 분석에서 발생 시각, 영향, 원인, 대응 시간과 후속 조치를 기록해 재발 방지로 연결한다.
 
@@ -91,6 +103,7 @@ sidebar:
 - [ ] 필요한 데이터 조회, CDN·HTTP·서버 캐시, 압축과 우아한 기능 축소가 줄이는 비용을 구분할 수 있다.
 - [ ] 서버 확장만으로 공유 DB 병목을 해결할 수 없는 이유를 설명할 수 있다.
 - [ ] 대응 후 어떤 지표로 효과와 부작용을 재확인할지 말할 수 있다.
+- [ ] 수직·수평·자동 확장의 시간차 한계를 설명하고, 예측 밖 급증(블랙스완 상황)에 `429` 요청 제한·`503` 부하 흘리기·기능 축소·서킷 브레이커·런북을 어떻게 연결할지 말할 수 있다.
 
 ## 참고 자료
 
@@ -99,6 +112,7 @@ sidebar:
 - [대규모 트래픽으로 인한 서버 과부화 해결방법 #3 ★★★](https://www.inflearn.com/courses/lecture?courseId=328823&unitId=141066)
 - [RFC 9110: 504 Gateway Timeout](https://www.rfc-editor.org/rfc/rfc9110#name-504-gateway-timeout)
 - [RFC 9110: Content Codings](https://www.rfc-editor.org/rfc/rfc9110#section-8.4)
+- [RFC 6585: Additional HTTP Status Codes (429 Too Many Requests)](https://www.rfc-editor.org/rfc/rfc6585#section-4)
 - [RFC 7932: Brotli Compressed Data Format](https://www.rfc-editor.org/rfc/rfc7932)
 - [RFC 9111: HTTP Caching](https://www.rfc-editor.org/rfc/rfc9111)
 - [Amazon CloudFront: How CloudFront Delivers Content](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html)
@@ -107,4 +121,4 @@ sidebar:
 - [AWS Well-Architected: Throttle requests](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_throttle_requests.html)
 - [AWS Well-Architected: Implement graceful degradation](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html)
 
-이전: [REST API는 리소스를 어떻게 표현하고 연결하는가](/study/network/rest-api/) · [연재 목록](/study/network/) · 다음: [느린 의존성은 어떻게 격리하는가: 서킷 브레이커와 연쇄 장애](/study/network/circuit-breaker-and-failure-isolation/)
+이전: [10.3 브라우저 보안 경계 — CORS·XSS·CSRF](/study/network/browser-security-boundaries/) · [연재 목록](/study/network/) · 다음: [11.2 서킷 브레이커와 장애 격리 — 연쇄 장애와 Resilience4j](/study/network/circuit-breaker-and-failure-isolation/)

@@ -1,5 +1,5 @@
 ---
-title: "24. 브라우저 보안 경계: CORS·XSS·CSRF는 무엇이 다른가"
+title: "10.3 브라우저 보안 경계 — CORS·XSS·CSRF"
 description: 교차 출처 응답 접근, 악성 스크립트 실행, 인증된 요청 위조를 구분하고 각 방어가 적용되는 위치를 정리합니다.
 slug: study/network/browser-security-boundaries
 contentType: study
@@ -93,4 +93,4 @@ XSS는 공격자 입력이 피해 사이트의 페이지에서 코드로 실행�
 - [OWASP: Cross Site Scripting Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
 - [OWASP: Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
 
-이전: [느린 의존성은 어떻게 격리하는가: 서킷 브레이커와 연쇄 장애](/study/network/circuit-breaker-and-failure-isolation/) · [연재 목록](/study/network/) · 다음: [브라우저 렌더링: HTML에서 화면까지](/study/network/browser-rendering/)
+이전: [10.2 TLS 1.3 핸드셰이크 — 키 파생과 0-RTT](/study/network/https-tls-1-3-handshake/) · [연재 목록](/study/network/) · 다음: [11.1 서버 과부하 진단과 완화 — 모니터링·캐시·블랙스완 대비](/study/network/traffic-overload-and-bottlenecks/)
