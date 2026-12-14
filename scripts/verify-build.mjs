@@ -106,6 +106,7 @@ for (const requiredText of [
   '포트폴리오',
   '/study/',
   '/resume/',
+  'href="https://app.notion.com/p/41a935bbdc2b81479eaed91f355c8b1c"',
   'https://github.com/oxix97',
 ]) {
   if (!home.includes(requiredText)) {
