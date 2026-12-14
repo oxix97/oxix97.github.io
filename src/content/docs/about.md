@@ -16,6 +16,10 @@ sidebar:
 3. 테스트와 관찰 가능한 지표로 결과를 확인합니다.
 4. 회고에서 얻은 교훈을 다음 작업의 규칙으로 바꿉니다.
 
+## 개발 경험
+
+포이시스에서 금융 업무 시스템의 조회 성능 개선, 대량 엑셀 처리, 스캔 문서 변환을 담당했습니다. PromptHub에서는 주문 도메인을 맡았고, StockWellness는 기획부터 배포까지 수행했습니다.
+
 ## 관심 영역
 
 - Java와 Spring 기반의 API·배치 시스템
@@ -29,4 +33,5 @@ sidebar:
 ## 링크
 
 - [GitHub](https://github.com/oxix97)
-- [이력서 PDF](/resume.pdf)
+- [이력서](/resume/)
+- [포트폴리오](https://drive.google.com/file/d/1lWHy1yNIdwalIxeRapPXtTpblGkL06lV/view)

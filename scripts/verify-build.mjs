@@ -56,6 +56,7 @@ const expectedFiles = [
   'sitemap-index.xml',
   'pagefind/pagefind-entry.json',
   'resume.pdf',
+  'resume/index.html',
 ];
 
 for (const relativePath of expectedFiles) {
@@ -97,14 +98,14 @@ await assertMissing('troubleshooting/index.html');
 const home = await readFile(new URL('index.html', distUrl), 'utf8');
 for (const requiredText of [
   'lang="ko"',
-  '기록으로 성장하는 백엔드 개발자',
+  'Java·Spring 백엔드 개발자',
   '대표 프로젝트',
   '학습에서 지식을, 면접 질문에서 복습할 질문을, 블로그에서 시간순 기록을',
   '/projects/stockwellness/',
   '/blog/',
-  '개발 블로그',
+  '포트폴리오',
   '/study/',
-  '/resume.pdf',
+  '/resume/',
   'https://github.com/oxix97',
 ]) {
   if (!home.includes(requiredText)) {
@@ -115,9 +116,9 @@ for (const requiredText of [
 const studyHeaderIndex = home.indexOf('href="/study/"');
 if (
   studyHeaderIndex === -1 ||
-  !home.slice(studyHeaderIndex, studyHeaderIndex + 300).includes('개발 블로그')
+  !home.slice(studyHeaderIndex, studyHeaderIndex + 300).includes('>학습</a>')
 ) {
-  throw new Error('home header 개발 블로그 link must point to /study/');
+  throw new Error('home header 학습 link must point to /study/');
 }
 
 const homeHeadingCount = (home.match(/<h1\b/g) ?? []).length;

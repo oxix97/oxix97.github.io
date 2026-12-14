@@ -1,0 +1,20 @@
+---
+import ProjectCard from './ProjectCard.astro';
+---
+
+<div class="project-grid">
+  <ProjectCard
+    href="/projects/prompthub/"
+    title="PromptHub"
+    role="2026.05–08 · 5인 팀 · 주문 도메인"
+    description="동시 구매 요청의 중복 주문을 막고, 결제 실패나 주문 만료 시 장바구니를 복원했습니다."
+    stack={['Java', 'Spring Boot', 'Redis', 'PostgreSQL', 'Kafka', 'gRPC']}
+  />
+  <ProjectCard
+    href="/projects/stockwellness/"
+    title="StockWellness"
+    role="2026.02–05 · 개인 프로젝트"
+    description="장 마감 시세를 수집하고, 외부 API 오류가 발생했을 때 기준일 단위로 다시 실행할 수 있도록 구성했습니다."
+    stack={['Java', 'Spring Batch', 'PostgreSQL', 'Kafka', 'Docker']}
+  />
+</div>

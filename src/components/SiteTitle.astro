@@ -1,36 +1,41 @@
 ---
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
+import { NAV_ITEMS } from '../lib/site';
+
+const links = NAV_ITEMS.filter(({ href }) => href !== '/');
 ---
 
 <Default><slot /></Default>
-<div class="study-link">
-  <a href="/study/">개발 블로그</a>
-</div>
+<nav class="desktop-links" aria-label="주 메뉴">
+  {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+</nav>
+{Astro.url.pathname === '/' && (
+  <details class="home-menu">
+    <summary>메뉴</summary>
+    <nav aria-label="주 메뉴">
+      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+  </details>
+)}
 
 <style>
-  .study-link {
-    border-inline-start: 1px solid var(--sl-color-gray-5);
-    display: none;
-    gap: 1rem;
-    margin-inline-start: 1rem;
-    min-inline-size: 0;
-    padding-inline-start: 1rem;
+  .desktop-links { display: none; }
+  .home-menu summary { cursor: pointer; white-space: nowrap; }
+  .home-menu nav {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 1rem;
+    display: grid;
+    min-inline-size: 9rem;
+    padding: 0.5rem;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
   }
-
-  @media (min-width: 50rem) {
-    .study-link {
-      align-items: center;
-      display: flex;
-    }
-  }
-
-  a {
-    color: var(--sl-color-text-accent);
-    font-weight: 600;
-    min-inline-size: 0;
-    overflow: hidden;
-    text-decoration: none;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  a { color: var(--sl-color-text-accent); white-space: nowrap; }
+  .home-menu a { padding: 0.5rem; }
+  @media (min-width: 72rem) {
+    .home-menu { display: none; }
+    .desktop-links { display: flex; gap: 0.8rem; margin-inline-start: 0.8rem; }
   }
 </style>

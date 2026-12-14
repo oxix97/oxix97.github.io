@@ -5,21 +5,16 @@ interface Props {
   href: string;
   title: string;
   description: string;
-  status: 'completed' | 'ongoing' | 'archived';
+  role: string;
   stack: string[];
 }
 
-const { href, title, description, status, stack } = Astro.props;
-const statusLabels = {
-  completed: '완료',
-  ongoing: '진행 중',
-  archived: '보관',
-} as const;
+const { href, title, description, role, stack } = Astro.props;
 ---
 
 <article class="project-card">
   <div class="project-card__meta">
-    <span class={`project-status project-status--${status}`}>{statusLabels[status]}</span>
+    <span>{role}</span>
   </div>
   <h3><a href={href}>{title}</a></h3>
   <p>{description}</p>

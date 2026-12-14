@@ -1,45 +1,37 @@
 ---
-title: Stockwellness
+title: StockWellness
 description: 주식 데이터 수집·정합성 검증·조회 경로를 분리해 운영 안정성을 높인 백엔드 프로젝트입니다.
 slug: projects/stockwellness
 contentType: project
 publishedAt: 2026-08-03
 tags: [Java, Spring Boot, PostgreSQL, Batch]
 featured: true
-status: ongoing
 stack: [Java, Spring Boot, PostgreSQL, Docker]
-repository: https://github.com/oxix97
+repository: https://github.com/oxix97/stockwellness
+prev: false
+next: false
 sidebar:
   order: 2
 ---
 
-## 문제
+**2026.02–05 · 개인 프로젝트 · 기획, 개발, 배포**
 
-시장 데이터는 수집 주기와 제공처가 다르고, 일부 날짜나 종목 데이터가 늦게
-도착할 수 있습니다. 수집 성공 여부만 확인하면 누락된 데이터를 정상으로
-오해하게 됩니다.
+StockWellness는 시장 데이터를 수집해 개인 투자자의 자산 배분과 위험 분석을 돕는 서비스입니다.
 
-## 제약
+[GitHub](https://github.com/oxix97/stockwellness) · [서비스](https://stockwellness.vercel.app/) · [포트폴리오](https://drive.google.com/file/d/1lWHy1yNIdwalIxeRapPXtTpblGkL06lV/view) · [프로젝트 목록](/projects/)
 
-- 외부 제공처의 응답 속도와 실패율을 통제할 수 없습니다.
-- 배치 재실행은 중복 데이터를 만들지 않아야 합니다.
-- 조회 API는 수집 작업과 독립적으로 응답해야 합니다.
+## 장 마감 시세 수집과 재실행
 
-## 검토한 선택지
+약 4,000종목의 장 마감 시세를 수집하면서 휴장일, 누락 데이터, 외부 API 실패를 처리해야 했습니다. Spring Batch의 수집 단계를 나누고 실행 기준일을 고정했습니다. 데이터를 Chunk 단위로 처리하고 묶어서 저장해, 실패한 기준일을 다시 처리할 수 있게 구성했습니다.
 
-하나의 애플리케이션에서 수집과 조회를 함께 처리하는 방식은 시작은 빠르지만,
-배치 부하가 API 지연으로 전파됩니다. 수집·검증·조회 경계를 분리하면 초기
-설정은 늘지만 실패 범위를 작게 유지할 수 있습니다.
+## 외부 API 오류 대응
 
-## 선택과 구현
+KIS API의 호출 한도와 토큰 만료로 수집이 중단되는 경우를 공통 클라이언트에서 처리했습니다. 호출 빈도를 제한하고, 일시 오류는 백오프를 적용해 재시도하며, 만료된 토큰은 갱신합니다.
 
-Spring Batch 작업이 원천 데이터를 적재하고 기준일·종목별 누락을 검증하도록
-구성했습니다. API는 검증이 끝난 데이터만 조회하고, 재실행 가능한 upsert
-규칙으로 중복을 방지합니다. PostgreSQL 인덱스는 실제 조회 조건을 기준으로
-설계했습니다.
+## Kafka 소비 실패와 복구
 
-## 결과
+시장·섹터 분석에서 예외를 기본 응답으로 처리하면 Kafka 소비자가 작업 성공으로 판단해 재시도가 생략됩니다. 예외를 소비자까지 전달하고 최대 3회 재시도하도록 구성했습니다. 재시도 후에도 실패한 메시지는 DLT로 분리해 후속 복구 대상으로 남깁니다.
 
-수집 실패와 조회 장애를 분리해 원인을 좁히기 쉬워졌고, 특정 기준일을 다시
-처리하는 절차가 명확해졌습니다. 다음 단계는 누락 감지 지표와 배치 실행
-시간을 함께 모니터링하는 것입니다.
+## 조회와 배포 개선
+
+시장 지수와 종목 등락 분포를 조회하는 과정에서 반복 쿼리와 집계 비용을 점검했습니다. 배포에는 Blue-Green 전환과 자동 롤백 경로를 구성했습니다. 집계 쿼리 개선 과정과 배포 흐름은 포트폴리오에 정리했습니다. 운영 환경의 성능과 외부 API 복구 동작은 별도 검증이 필요합니다.

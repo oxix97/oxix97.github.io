@@ -4,7 +4,7 @@ export const SITE = {
   description: '문제 해결 과정과 기술적 판단을 기록하는 백엔드 개발자 포트폴리오',
   url: 'https://oxix97.github.io',
   github: 'https://github.com/oxix97',
-  resume: '/resume.pdf',
+  resume: '/resume/',
 } as const;
 
 export const NAV_ITEMS = [
