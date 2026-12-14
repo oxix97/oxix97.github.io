@@ -998,10 +998,10 @@ describe('network Study series', () => {
     expect(config).toContain("'/study/network/http-messages-and-http-1/'");
 
     const networkStart = config.indexOf("label: 'network'");
-    const springStart = config.indexOf("label: 'Spring'");
+    const databaseStart = config.indexOf("label: 'database'", networkStart);
     expect(networkStart).toBeGreaterThan(-1);
-    expect(springStart).toBeGreaterThan(networkStart);
-    const networkBlock = config.slice(networkStart, springStart);
+    expect(databaseStart).toBeGreaterThan(networkStart);
+    const networkBlock = config.slice(networkStart, databaseStart);
 
     expect(networkBlock).toContain("{ slug: 'study/network' }");
 

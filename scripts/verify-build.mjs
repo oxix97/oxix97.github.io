@@ -351,11 +351,26 @@ for (const pagePath of [
   if (networkMarker === -1) {
     throw new Error(`${pagePath} sidebar is missing /study/network/ hub link`);
   }
-  const springMarker = sidebarHtml.indexOf('>Spring<', networkMarker);
-  const networkSidebar =
-    springMarker === -1
-      ? sidebarHtml.slice(networkMarker)
-      : sidebarHtml.slice(networkMarker, springMarker);
+  const databaseMarker = sidebarHtml.indexOf('>database<', networkMarker);
+  const springMarker = sidebarHtml.indexOf('>Spring<', databaseMarker);
+  if (databaseMarker === -1 || springMarker === -1) {
+    throw new Error(`${pagePath} sidebar must list network, database, then Spring`);
+  }
+  const databaseSidebar = sidebarHtml.slice(databaseMarker, springMarker);
+  for (const href of [
+    '/study/database/',
+    '/study/database/database-fundamentals/',
+    '/study/database/mysql-data-types/',
+    '/study/database/relationships-keys-and-erd/',
+    '/study/database/mysql-crud/',
+    '/study/database/enrollment-and-joins/',
+    '/study/database/cross-join-and-natural-join/',
+  ]) {
+    if (!databaseSidebar.includes(`href="${href}"`)) {
+      throw new Error(`${pagePath} database sidebar is missing ${href}`);
+    }
+  }
+  const networkSidebar = sidebarHtml.slice(networkMarker, databaseMarker);
 
   const sidebarGroups = [
     ...networkSidebar.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/g),

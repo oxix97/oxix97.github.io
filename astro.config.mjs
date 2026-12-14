@@ -144,6 +144,23 @@ export default defineConfig({
                     },
                   ],
                 },
+                {
+                  label: 'database',
+                  items: [
+                    { slug: 'study/database' },
+                    {
+                      label: '1. 데이터베이스의 기본',
+                      items: [
+                        { slug: 'study/database/database-fundamentals' },
+                        { slug: 'study/database/mysql-data-types' },
+                        { slug: 'study/database/relationships-keys-and-erd' },
+                        { slug: 'study/database/mysql-crud' },
+                        { slug: 'study/database/enrollment-and-joins' },
+                        { slug: 'study/database/cross-join-and-natural-join' },
+                      ],
+                    },
+                  ],
+                },
               ],
             },
             {
