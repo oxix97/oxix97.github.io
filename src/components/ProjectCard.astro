@@ -18,7 +18,7 @@ const { href, title, description, role, stack } = Astro.props;
   </div>
   <h3><a href={href}>{title}</a></h3>
   <p>{description}</p>
-  <div class="project-card__stack" aria-label={`${title} 기술 스택`}>
+  <div class="project-card__stack">
     {stack.map((item) => <TechBadge label={item} />)}
   </div>
 </article>

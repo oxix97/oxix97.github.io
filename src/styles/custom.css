@@ -21,6 +21,12 @@ body {
   outline-offset: 3px;
 }
 
+/* 상단 제목 영역은 넘치는 부분을 자른다. 포커스 테두리(6px)가 들어갈 여백을 둔다. */
+.title-wrapper {
+  margin: -0.5rem;
+  padding: 0.5rem;
+}
+
 .sl-markdown-content :where(p, li) {
   line-height: 1.78;
 }
@@ -55,6 +61,7 @@ body {
   margin-block: 1rem;
   border: 1px solid var(--sl-rapide-ui-border-color);
   border-radius: 0.75rem;
+  padding-inline-start: 0;
   background: var(--sl-color-bg-nav);
   overflow: clip;
 }
@@ -64,15 +71,24 @@ body {
 }
 
 .sl-markdown-content .interview-question summary {
-  padding: 1rem 3rem 1rem 1.25rem;
+  margin-inline-start: 0;
+  padding: 1rem 3rem 1rem 1.75rem;
   color: var(--sl-color-white);
   font-weight: 700;
   line-height: 1.5;
+  border-radius: calc(0.75rem - 1px);
   cursor: pointer;
+}
+
+/* 카드가 넘치는 부분을 자르므로 포커스 테두리는 안쪽에 그린다. */
+.sl-markdown-content .interview-question summary:focus-visible {
+  outline-offset: -3px;
 }
 
 .sl-markdown-content .interview-question[open] summary {
   border-bottom: 1px solid var(--sl-rapide-ui-border-color);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
   color: var(--sl-color-text-accent);
 }
 
@@ -82,7 +98,7 @@ body {
 }
 
 .sl-markdown-content .interview-question > :not(summary) {
-  margin-inline: 1.25rem;
+  margin-inline: 2.25rem 1.25rem;
 }
 
 .sl-markdown-content .interview-question > :last-child {
@@ -94,22 +110,27 @@ body {
   font-size: 1rem;
 }
 
-.principle-grid,
+/* 블로그 도구가 제목 영역을 숨기면 테마의 위 여백까지 사라져 첫 글이 상단 막대에 붙는다. */
+.content-panel:has(> .sl-container > .sl-markdown-content > .posts + footer) {
+  padding-top: 1.5rem;
+
+  @media (min-width: 72rem) {
+    padding-top: 2rem;
+  }
+}
+
 .project-grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-block: 1.5rem 3rem;
 }
 
-.principle-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+/* 본문의 문단 간격이 둘째 카드만 아래로 미는 것을 막는다. */
+.project-grid > .project-card {
+  margin-top: 0;
 }
 
-.project-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.principle-grid article,
 .project-card {
   position: relative;
   padding: 1.5rem;
@@ -118,13 +139,11 @@ body {
   background: var(--sl-color-bg-nav);
 }
 
-.principle-grid h2,
 .project-card h3 {
   margin-top: 0;
   font-size: 1.15rem;
 }
 
-.principle-grid p,
 .project-card p {
   color: var(--sl-color-gray-2);
 }
@@ -148,17 +167,12 @@ body {
   gap: 0.5rem;
 }
 
-.project-status,
 .tech-badge,
 .section-links a {
   border: 1px solid var(--sl-rapide-ui-border-color);
   border-radius: 999px;
   padding: 0.25rem 0.65rem;
   font-size: 0.8rem;
-}
-
-.project-status--ongoing {
-  color: var(--sl-color-text-accent);
 }
 
 .tech-badge {
@@ -171,7 +185,6 @@ body {
 }
 
 @media (max-width: 48rem) {
-  .principle-grid,
   .project-grid {
     grid-template-columns: 1fr;
   }
