@@ -1232,7 +1232,7 @@ describe('network Study series', () => {
         expect(svg, diagram.file).toContain('<desc');
         const figure = markdown.match(
           new RegExp(
-            `<figure class="study-diagram">[\\s\\S]*?src="/${assetPath}"[\\s\\S]*?</figure>`,
+            `<figure class="study-diagram(?: study-diagram-compact)?">(?:(?!</figure>)[\\s\\S])*?src="/${assetPath}"[\\s\\S]*?</figure>`,
           ),
         )?.[0];
         expect(figure, diagram.file).toBeDefined();

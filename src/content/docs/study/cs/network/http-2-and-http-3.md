@@ -78,8 +78,8 @@ HTTP/2 HEADERS·DATA 프레임
 
 HTTP/3는 TCP 대신 QUIC을 사용한다. QUIC은 UDP 위에서 여러 독립 스트림과 연결 상태를 관리한다. 한 스트림의 데이터가 손실되어 재전송을 기다려도 다른 스트림의 순서가 맞는 데이터는 전달될 수 있다.
 
-<figure class="study-diagram">
-  <img src="/images/study/network/http/http-version-streams.svg" alt="HTTP/1.1 요청 순서 대기, HTTP/2의 단일 TCP 전송 대기, HTTP/3의 독립 QUIC 스트림을 비교한 그림" loading="lazy" />
+<figure class="study-diagram study-diagram-compact">
+  <img src="/images/study/network/http/http-version-streams.svg" alt="HTTP/1.1 요청 순서 대기, HTTP/2의 단일 TCP 전송 대기, HTTP/3의 독립 QUIC 스트림을 비교한 그림" width="480" height="810" loading="lazy" />
   <figcaption>HTTP/2는 TCP 연결을 공유하고 HTTP/3는 QUIC 스트림별로 전달을 독립시킨다.</figcaption>
 </figure>
 

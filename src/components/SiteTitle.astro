@@ -1,8 +1,10 @@
 ---
+import { Icon } from '@astrojs/starlight/components';
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
 import { NAV_ITEMS } from '../lib/site';
 
 const { pathname } = Astro.url;
+const { hasSidebar } = Astro.locals.starlightRoute;
 const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
   ...item,
   current: pathname === item.href ? ('page' as const) : pathname.startsWith(item.href) || undefined,
@@ -13,9 +15,13 @@ const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
 <nav class="desktop-links" aria-label="주 메뉴">
   {links.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
 </nav>
-{pathname === '/' && (
-  <details class="home-menu">
-    <summary>메뉴</summary>
+{/* 사이드바가 없는 홈과 404에는 Starlight 메뉴 버튼이 없어, 같은 자리에 같은 모양으로 둔다. */}
+{!hasSidebar && (
+  <details class="page-menu">
+    <summary aria-label="메뉴">
+      <Icon name="bars" class="open-icon" />
+      <Icon name="close" class="close-icon" />
+    </summary>
     <nav aria-label="주 메뉴">
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
@@ -31,17 +37,48 @@ const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
       if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
     }).observe(button, { attributeFilter: ['aria-label'] });
   }
+
+  const menu = document.querySelector<HTMLDetailsElement>('.page-menu');
+  if (menu) {
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    });
+  }
 </script>
 
 <style>
   .desktop-links { display: none; }
-  .home-menu summary { cursor: pointer; white-space: nowrap; }
-  .home-menu nav {
+  .page-menu summary {
+    position: absolute;
+    inset-block-start: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+    inset-inline-end: var(--sl-nav-pad-x);
+    display: grid;
+    place-items: center;
+    inline-size: var(--sl-menu-button-size);
+    block-size: var(--sl-menu-button-size);
+    border-radius: 50%;
+    background: var(--sl-color-white);
+    color: var(--sl-color-black);
+    list-style: none;
+    cursor: pointer;
+  }
+  .page-menu summary::-webkit-details-marker { display: none; }
+  /* 보이는 크기는 다른 화면의 메뉴 버튼과 같게 두고 누르는 영역만 44px로 넓힌다. */
+  .page-menu summary::after { content: ''; position: absolute; inset: -0.375rem; }
+  .page-menu[open] summary { background: var(--sl-color-gray-2); }
+  .page-menu[open] .open-icon,
+  .page-menu:not([open]) .close-icon { display: none; }
+  .page-menu nav {
     position: absolute;
     inset-block-start: 100%;
-    inset-inline-end: 1rem;
+    inset-inline-end: var(--sl-nav-pad-x);
     display: grid;
-    min-inline-size: 9rem;
+    min-inline-size: 10rem;
     padding: 0.5rem;
     background: var(--sl-color-bg-nav);
     border: 1px solid var(--sl-color-gray-5);
@@ -49,9 +86,15 @@ const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
   }
   a { color: var(--sl-color-text-accent); white-space: nowrap; }
   a[aria-current] { color: var(--sl-color-white); font-weight: 700; }
-  .home-menu a { padding: 0.5rem; }
+  .page-menu a { display: flex; align-items: center; min-block-size: 2.75rem; padding-inline: 0.75rem; }
   @media (min-width: 72rem) {
-    .home-menu { display: none; }
+    .page-menu { display: none; }
     .desktop-links { display: flex; align-items: center; gap: 0.8rem; margin-inline-start: 0.8rem; }
+  }
+  /* 메뉴 버튼 자리만큼 검색과 아이콘을 왼쪽으로 물린다. */
+  @media (max-width: 71.99rem) {
+    :global(header.header:has(.page-menu)) {
+      padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size));
+    }
   }
 </style>

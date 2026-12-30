@@ -40,10 +40,12 @@ ServerHello 뒤의 메시지는 핸드셰이크 트래픽 키로 보호된다. C
 
 **키 합의는 상대 신원을 증명하지 않는다. 키 합의와 인증서 검증을 함께 해야 한다.**
 
-<figure class="study-diagram">
+<figure class="study-diagram study-diagram-compact">
   <img
     src="/images/study/network/http/tls-1-3-handshake.svg"
     alt="클라이언트와 서버가 ClientHello와 ServerHello로 ECDHE key share를 교환하고 인증서와 CertificateVerify 및 Finished를 검증한 뒤 애플리케이션 데이터를 암호화하는 TLS 1.3 흐름도"
+    width="480"
+    height="978"
     loading="lazy"
   />
   <figcaption>인증서 기반 TLS 1.3 전체 핸드셰이크의 대표 흐름이며 HelloRetryRequest, 클라이언트 인증, 재개 연결은 생략했다.</figcaption>
