@@ -22,6 +22,17 @@ const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
   </details>
 )}
 
+<script>
+  // Rapide의 테마 버튼은 누를 때마다 이름을 영어로 바꾼다. 한국어 이름과 현재 테마를 알린다.
+  for (const button of document.querySelectorAll<HTMLElement>('starlight-rapide-theme-select button')) {
+    new MutationObserver(() => {
+      const theme = document.documentElement.dataset.theme === 'light' ? '밝은 테마' : '어두운 테마';
+      const label = `${button.title}, 현재 ${theme}`;
+      if (button.getAttribute('aria-label') !== label) button.setAttribute('aria-label', label);
+    }).observe(button, { attributeFilter: ['aria-label'] });
+  }
+</script>
+
 <style>
   .desktop-links { display: none; }
   .home-menu summary { cursor: pointer; white-space: nowrap; }

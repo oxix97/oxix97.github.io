@@ -204,6 +204,8 @@ body {
   border: 1px solid var(--sl-rapide-ui-border-color);
   border-radius: 0.75rem;
   background: #f8fafc;
+  /* 그림을 불러오지 못했을 때 보이는 대체 설명. 배경이 두 테마에서 모두 밝다. */
+  color: #1e293b;
 }
 
 .sl-markdown-content .study-diagram figcaption {
@@ -217,6 +219,11 @@ body {
 .sl-markdown-content .study-diagram-compact {
   max-width: 30rem;
   margin-inline: auto;
+}
+
+/* 띄어쓰기 없는 긴 클래스 이름이 제목에 있어도 카드가 화면을 넘지 않게 한다. */
+.pagination-links a {
+  min-width: 0;
 }
 
 .hero .tagline {

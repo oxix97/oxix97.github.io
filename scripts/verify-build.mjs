@@ -131,6 +131,11 @@ const notFound = await readFile(new URL('404.html', distUrl), 'utf8');
 if (!notFound.includes('길을 잃은 것 같습니다')) {
   throw new Error('custom Korean 404 content was not rendered');
 }
+for (const requiredText of ['<site-search', 'href="/study/"', 'content="noindex"']) {
+  if (!notFound.includes(requiredText)) {
+    throw new Error(`dist/404.html is missing site navigation: ${requiredText}`);
+  }
+}
 
 const designPatternHub = await readFile(
   new URL('study/design-patterns/index.html', distUrl),

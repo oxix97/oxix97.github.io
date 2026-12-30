@@ -38,7 +38,6 @@ export default defineConfig({
     starlight({
       title: 'oxix97의 개발 기록',
       description: '문제 해결 과정과 기술적 판단을 기록하는 백엔드 개발자 포트폴리오',
-      disable404Route: true,
       locales: {
         root: { label: '한국어', lang: 'ko' },
       },

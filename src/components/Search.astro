@@ -4,6 +4,13 @@ import Default from '@astrojs/starlight/components/Search.astro';
 
 <Default {...Astro.props}><slot /></Default>
 
+<template id="search-notice">
+  <div class="search-notice" role="alert">
+    <p>검색에 필요한 데이터를 아직 받지 못했습니다. 인터넷 연결을 확인하고 페이지를 새로고침해 주세요.</p>
+    <button type="button">새로고침</button>
+  </div>
+</template>
+
 <script>
   // Pagefind 기본 화면에 없는 키보드 이동, 결과 수 안내, 검색어 유지를 더한다.
   const dialog = document.querySelector<HTMLDialogElement>('site-search dialog');
@@ -70,14 +77,105 @@ import Default from '@astrojs/starlight/components/Search.astro';
     status.className = 'sr-only';
     status.setAttribute('role', 'status');
     dialog.append(status);
-    new MutationObserver(() => {
+
+    // Pagefind는 파일을 받지 못해도 멈춰 있거나 결과가 없다고만 한다. 실패를 구분해 안내한다.
+    const noticeDelay = 8000;
+    const template = document.querySelector<HTMLTemplateElement>('#search-notice')!;
+    const notice = (template.content.cloneNode(true) as DocumentFragment).firstElementChild!;
+    notice.querySelector('button')?.addEventListener('click', () => location.reload());
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let isReady = false;
+    let isBroken = false;
+    let lastMessage = '';
+
+    const showNotice = () => {
+      if (!notice.isConnected) container.after(notice);
+    };
+    const update = () => {
+      const input = getInput();
+      const query = input?.value ?? '';
+      const results = container.querySelector('.pagefind-ui__results');
+      const isLoading = !results || results.querySelector('.pagefind-ui__loading') !== null;
+
+      if (dialog.open && (!input || (query !== '' && isLoading))) {
+        timer ??= setTimeout(showNotice, noticeDelay);
+      } else {
+        clearTimeout(timer);
+        timer = undefined;
+        if (isBroken && query !== '' && results?.childElementCount === 0) showNotice();
+        else notice.remove();
+      }
+
+      if (input && !isReady) {
+        // 검색창을 연 뒤에 입력칸이 준비되면 Starlight가 포커스를 옮기지 못한다.
+        isReady = true;
+        if (dialog.open) input.focus();
+      }
+
       const message = isSettled() ? getMessage().trim() : '';
-      if (status.textContent !== message) status.textContent = message;
-    }).observe(container, { childList: true, subtree: true, characterData: true });
+      if (message === lastMessage) return;
+      lastMessage = message;
+      if (message !== '' && results?.childElementCount === 0) void announceEmpty(message);
+      else status.textContent = message;
+    };
+    /** 결과가 없다고 알리기 전에 색인에 닿는지 확인한다. 실패한 색인은 새로고침해야 다시 받는다. */
+    const announceEmpty = async (message: string) => {
+      const url = `${import.meta.env.BASE_URL}pagefind/pagefind-entry.json`;
+      isBroken ||= !(await fetch(url, { method: 'HEAD', cache: 'no-store' }).then(
+        (response) => response.ok,
+        () => false,
+      ));
+      if (message !== lastMessage) return;
+      status.textContent = isBroken ? '' : message;
+      update();
+    };
+
+    container.addEventListener('input', update);
+    new MutationObserver(update).observe(container, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+    new MutationObserver(update).observe(dialog, { attributeFilter: ['open'] });
   }
 </script>
 
 <style is:global>
+  .search-notice {
+    color: var(--sl-color-white);
+  }
+
+  /* 입력칸이 없는 휴대폰 화면에서는 오른쪽 위 취소 버튼 아래에서 시작한다. */
+  @media (max-width: 49.99rem) {
+    #starlight__search:empty + .search-notice {
+      padding-top: 3.5rem;
+    }
+  }
+
+  /* 실패를 안내할 때는 "검색 중"이나 "결과가 없습니다"를 함께 보여 주지 않는다. */
+  #starlight__search:has(+ .search-notice) .pagefind-ui__message {
+    display: none;
+  }
+
+  #starlight__search .pagefind-ui__message {
+    overflow-wrap: anywhere;
+  }
+
+  .search-notice button {
+    min-height: 2.75rem;
+    margin-top: 0.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--sl-color-gray-3);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .search-notice button:hover {
+    border-color: var(--sl-color-white);
+  }
+
   /* Pagefind 기본값은 투명도 20%라 안내 글자를 읽을 수 없다. */
   #starlight__search .pagefind-ui__search-input::placeholder {
     color: var(--sl-color-gray-3);
