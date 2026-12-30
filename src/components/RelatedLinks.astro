@@ -1,0 +1,99 @@
+---
+import { getEntry } from 'astro:content';
+import { INTERVIEW_LINKS, questionText, studiesFor } from '../lib/interview-links';
+import { areaLabel } from '../lib/series';
+
+const { id } = Astro.locals.starlightRoute;
+
+async function load(entryId: string) {
+  const entry = await getEntry('docs', entryId);
+  if (!entry) throw new Error(`연결할 문서가 없습니다: ${entryId}`);
+  return entry;
+}
+
+const questionGroups = await Promise.all(
+  Object.entries(INTERVIEW_LINKS[id] ?? {}).map(async ([interviewId, numbers]) => {
+    const { body = '', data } = await load(interviewId);
+    return {
+      name: `${areaLabel(interviewId)?.split(' · ').at(-1)} · ${data.title}`,
+      questions: numbers.map((number) => ({
+        text: questionText(body, number),
+        href: `/${interviewId}/#q${number}`,
+      })),
+    };
+  }),
+);
+
+const studies = await Promise.all(
+  studiesFor(id).map(async ({ studyId, numbers }) => ({
+    title: (await load(studyId)).data.title,
+    href: `/${studyId}/`,
+    numbers: numbers.join(', '),
+  })),
+);
+---
+
+{
+  questionGroups.length > 0 && (
+    <section class="related sl-markdown-content" aria-labelledby="related-links" data-pagefind-ignore>
+      <h2 id="related-links">관련 면접 질문</h2>
+      {questionGroups.map(({ name, questions }) => (
+        <>
+          <p>{name}</p>
+          <ul>
+            {questions.map(({ text, href }) => (
+              <li>
+                <a href={href}>{text}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </section>
+  )
+}
+
+{
+  studies.length > 0 && (
+    <section class="related sl-markdown-content" aria-labelledby="related-links" data-pagefind-ignore>
+      <h2 id="related-links">관련 학습 글</h2>
+      <ul>
+        {studies.map(({ title, href, numbers }) => (
+          <li>
+            <a href={href}>{title}</a> <span>({numbers}번 질문)</span>
+          </li>
+        ))}
+      </ul>
+      <script>
+        // 질문마다 #q49 같은 주소를 붙인 뒤, 그 주소로 들어왔다면 해당 질문으로 이동한다.
+        for (const question of document.querySelectorAll('.interview-question')) {
+          const number = question.querySelector('summary')?.textContent?.match(/^\d+/)?.[0];
+          if (number) question.id = `q${number}`;
+        }
+        if (/^#q\d+$/.test(location.hash)) {
+          location.replace(location.hash);
+          document.querySelector(':target')?.scrollIntoView({ behavior: 'instant' });
+        }
+      </script>
+    </section>
+  )
+}
+
+<style>
+  .related {
+    margin-top: 3rem;
+  }
+
+  .related h2 {
+    font-size: var(--sl-text-h3);
+  }
+
+  .related :is(p, span) {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+
+  .related p + ul {
+    margin-top: 0.5rem;
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import { areaLabel, seriesPosition } from '../lib/series';
+
+const { id, sidebar } = Astro.locals.starlightRoute;
+const position = seriesPosition(sidebar, id);
+const area = areaLabel(id);
+---
+
+<Default><slot /></Default>
+{
+  position && (
+    <div class="series-position" data-pagefind-ignore>
+      <a href={position.hub}>{position.name} 연재</a> {position.total}편 중 {position.order}번째 글
+    </div>
+  )
+}
+{/* 검색 결과에 영역 이름을 붙인다. */}
+{area && <span hidden data-pagefind-meta={`영역:${area}`} />}
+
+<style>
+  .series-position {
+    margin-top: 0.75rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    font-variant-numeric: tabular-nums;
+  }
+
+  a {
+    color: var(--sl-color-white);
+    text-underline-offset: 0.25em;
+  }
+
+  a:is(:hover, :focus-visible) {
+    color: var(--sl-color-accent-high);
+  }
+</style>

@@ -59,7 +59,7 @@ HTTP/2 HEADERS·DATA 프레임
 먼저 파이프라이닝으로 A·B를 연속 요청한 경우다. 손실이 없어도 B 응답은 A 응답 전송이 끝나기를 기다린다. 이 단계에서는 HTTP 응답 순서 제약을 본다. TCP 손실이 있다면 아래 HTTP/2 예시와 같은 바이트 순서 대기도 추가된다.
 
 <figure class="study-diagram study-diagram-compact">
-  <img src="/images/study/network/http/http-1-1-wire.svg" alt="HTTP/1.1 파이프라이닝에서 A 응답을 모두 전송한 뒤에야 준비된 B 응답을 전송하는 과정" loading="lazy" />
+  <img src="/images/study/network/http/http-1-1-wire.svg" alt="HTTP/1.1 파이프라이닝에서 A 응답을 모두 전송한 뒤에야 준비된 B 응답을 전송하는 과정" width="600" height="628" loading="lazy" />
   <figcaption>HTTP/1.1은 서로 다른 응답 본문을 스트림 ID로 구분해 섞어 보낼 수 없다.</figcaption>
 </figure>
 
@@ -68,7 +68,7 @@ HTTP/2 HEADERS·DATA 프레임
 스트림 A는 1, B는 3으로 표시한다. 각 TCP 세그먼트의 페이로드는 설명을 위해 100바이트로 가정한다. `seq`는 서버→클라이언트 방향의 상대 바이트 번호이며, TLS 등으로 인코딩된 바이트를 센다. A·B 표시는 그 바이트가 담은 HTTP 데이터의 소속을 요약한 것이다.
 
 <figure class="study-diagram study-diagram-compact">
-  <img src="/images/study/network/http/http-2-wire.svg" alt="HTTP/2에서 상대 시퀀스 101의 TCP 세그먼트가 손실되면, 201부터 도착한 B 데이터도 수신 버퍼에서 대기하고 101 구간 복구 후 전달되는 과정" loading="lazy" />
+  <img src="/images/study/network/http/http-2-wire.svg" alt="HTTP/2에서 상대 시퀀스 101의 TCP 세그먼트가 손실되면, 201부터 도착한 B 데이터도 수신 버퍼에서 대기하고 101 구간 복구 후 전달되는 과정" width="600" height="740" loading="lazy" />
   <figcaption>패킷의 도착과 HTTP 계층으로의 전달은 다르다. TCP는 스트림 ID가 아니라 연속된 바이트 구간을 기준으로 전달한다.</figcaption>
 </figure>
 
@@ -78,8 +78,8 @@ HTTP/2 HEADERS·DATA 프레임
 
 HTTP/3는 TCP 대신 QUIC을 사용한다. QUIC은 UDP 위에서 여러 독립 스트림과 연결 상태를 관리한다. 한 스트림의 데이터가 손실되어 재전송을 기다려도 다른 스트림의 순서가 맞는 데이터는 전달될 수 있다.
 
-<figure class="study-diagram">
-  <img src="/images/study/network/http/http-version-streams.svg" alt="HTTP/1.1 요청 순서 대기, HTTP/2의 단일 TCP 전송 대기, HTTP/3의 독립 QUIC 스트림을 비교한 그림" loading="lazy" />
+<figure class="study-diagram study-diagram-compact">
+  <img src="/images/study/network/http/http-version-streams.svg" alt="HTTP/1.1 요청 순서 대기, HTTP/2의 단일 TCP 전송 대기, HTTP/3의 독립 QUIC 스트림을 비교한 그림" width="480" height="810" loading="lazy" />
   <figcaption>HTTP/2는 TCP 연결을 공유하고 HTTP/3는 QUIC 스트림별로 전달을 독립시킨다.</figcaption>
 </figure>
 
@@ -99,7 +99,7 @@ QUIC의 STREAM 프레임에는 스트림 ID와 오프셋이 있다. 오프셋은
 아래에서는 A를 QUIC 스트림 0, B를 4에 배치한다. HTTP/2와 QUIC의 스트림 ID 규칙은 다르다. 각 STREAM 데이터는 100바이트이며 두 스트림 모두 오프셋 1000 앞까지의 데이터와 헤더는 이미 받았다고 가정한다. 그림은 UDP 데이터그램 하나에 QUIC 패킷 하나, 그 안에 STREAM 프레임 하나를 넣은 예시다. 실제로는 한 QUIC 패킷에 여러 스트림의 프레임을 담을 수 있다.
 
 <figure class="study-diagram study-diagram-compact">
-  <img src="/images/study/network/http/http-3-wire.svg" alt="HTTP/3에서 패킷 11의 A offset 1100이 손실되어도 패킷 12의 B는 전달된다. A offset 1200은 기다리고 손실 데이터는 새 패킷 번호 14로 복구된다." loading="lazy" />
+  <img src="/images/study/network/http/http-3-wire.svg" alt="HTTP/3에서 패킷 11의 A offset 1100이 손실되어도 패킷 12의 B는 전달된다. A offset 1200은 기다리고 손실 데이터는 새 패킷 번호 14로 복구된다." width="600" height="852" loading="lazy" />
   <figcaption>B는 A의 빈 구간을 기다리지 않는다. A의 빠진 바이트는 새 패킷 번호로 다시 보내며, 같은 스트림 안에서는 순서를 지킨다.</figcaption>
 </figure>
 

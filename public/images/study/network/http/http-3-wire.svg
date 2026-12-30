@@ -34,4 +34,5 @@
 <rect x="98" y="741" width="404" height="34" rx="7" fill="#e2e8f0"/>
 <text class="note" x="300" y="766" text-anchor="middle">새 패킷으로 복구 → A 전달 재개</text>
 <text class="note" x="300" y="830" text-anchor="middle">시간 ↓ · PN은 패킷 번호 · ACK 생략</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#1d4ed8"]){stroke:#8fb5ff}:where(:not(text,tspan)[stroke="#047857"]){stroke:#63cfa5}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#e2e8f0"]){fill:#343941}:where(:not(text,tspan)[fill="#fee2e2"]){fill:#42211f}text{fill:#e8eaee}.axis{stroke:#6f7785}.blue{stroke:#8fb5ff}.red{stroke:#ff9b94}.green{stroke:#63cfa5}}</style>
 </svg>

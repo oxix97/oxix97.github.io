@@ -28,4 +28,5 @@
 <rect x="252" y="504" width="204" height="66" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
 <text x="354" y="544" text-anchor="middle" class="bold">조회 불가 응답 반환</text>
 <text x="24" y="610" class="muted">폴백은 읽기 화면의 안전한 대체 응답에만 사용한다.</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#fff"]){fill:#24272d}:where(:not(text,tspan)[stroke="#94a3b8"]){stroke:#6f7785}:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#2563eb"]){stroke:#8fb5ff}:where(:not(text,tspan)[stroke="#166534"]){stroke:#86d9a3}:where(:not(text,tspan)[stroke="#b91c1c"]){stroke:#ff9b94}:where(:not(text,tspan)[fill="#ecfdf5"]){fill:#18302a}:where(:not(text,tspan)[stroke="#15803d"]){stroke:#63cfa5}:where(:not(text,tspan)[fill="#fff1f2"]){fill:#371e1f}text{fill:#e8eaee}.muted{fill:#aab1bd}.blue{fill:#a9c6ff}.red{fill:#ffb0aa}.green{fill:#86d9a3}}</style>
 </svg>

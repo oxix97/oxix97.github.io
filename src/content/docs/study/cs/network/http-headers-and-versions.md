@@ -53,7 +53,7 @@ HTTP/1.1에서 `Connection: keep-alive`는 연결 재사용을 위해 필수로 
 클라이언트가 `/a.css`와 `/b.js`를 요청한다고 하자. 그림에서는 두 요청을 A와 B로 줄여 쓴다. A 응답은 크거나 생성이 느리고, B는 먼저 준비된 상황이다. 비교를 위해 HTTP/1.1 파이프라이닝을 사용한다. 실제 브라우저의 일반적인 기본 동작을 그대로 재현한 그림은 아니다.
 
 <figure class="study-diagram study-diagram-compact">
-  <img src="/images/study/network/http/http-1-1-wire.svg" alt="위에서 아래로 시간이 흐르는 HTTP/1.1 전송 예시. GET A와 GET B를 연속 전송해도 B는 응답 A 전송이 끝난 뒤 전달된다." loading="lazy" />
+  <img src="/images/study/network/http/http-1-1-wire.svg" alt="위에서 아래로 시간이 흐르는 HTTP/1.1 전송 예시. GET A와 GET B를 연속 전송해도 B는 응답 A 전송이 끝난 뒤 전달된다." width="600" height="628" loading="lazy" />
   <figcaption>한 지속 TCP 연결의 예시다. 요청 두 개는 화살표 하나로 묶었고, 응답 화살표는 TCP 세그먼트에 실린 데이터의 예시다.</figcaption>
 </figure>
 

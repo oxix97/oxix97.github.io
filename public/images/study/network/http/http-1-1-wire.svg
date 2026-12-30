@@ -25,4 +25,5 @@
 <rect x="98" y="517" width="404" height="34" rx="7" fill="#e2e8f0"/>
 <text class="note" x="300" y="542" text-anchor="middle">이제 B 응답 전송 가능</text>
 <text class="note" x="300" y="606" text-anchor="middle">시간 ↓ · 연결 수립·ACK·TLS 생략</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#1d4ed8"]){stroke:#8fb5ff}:where(:not(text,tspan)[stroke="#047857"]){stroke:#63cfa5}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#e2e8f0"]){fill:#343941}text{fill:#e8eaee}.axis{stroke:#6f7785}.blue{stroke:#8fb5ff}.red{stroke:#ff9b94}.green{stroke:#63cfa5}}</style>
 </svg>

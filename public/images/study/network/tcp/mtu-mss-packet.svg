@@ -35,4 +35,5 @@
   <text class="label" x="485" y="689">헤더·터널 조건에 따라 달라짐</text>
 
   <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#334155"/></marker></defs>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#334155"]){stroke:#c5cad3}:where(:not(text,tspan)[fill="#334155"]){fill:#c5cad3}.bg{fill:#1a1c20}.ink{fill:#e8eaee}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f0bd86}.border{stroke:#4a505b}.label{fill:#15171a}}</style>
 </svg>

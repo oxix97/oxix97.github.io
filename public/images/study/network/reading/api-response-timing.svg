@@ -22,4 +22,5 @@
 <text x="40" y="590" class="" text-anchor="start">3. 남은 응답 본문 수신</text>
 <text x="24" y="662" class="bold" text-anchor="start">RTT는 별도로 측정한 왕복 지연.</text>
 <text x="24" y="702" class="" text-anchor="start">위 구간에 한 번 더 더하지 않는다.</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#cbd5e1"]){stroke:#4a505b}:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#f5f3ff"]){fill:#282140}:where(:not(text,tspan)[fill="#ecfdf5"]){fill:#18302a}text{fill:#e8eaee}.muted{fill:#aab1bd}.blue{fill:#8fb5ff}.red{fill:#ff9b94}.green{fill:#63cfa5}}</style>
 </svg>

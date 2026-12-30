@@ -20,4 +20,6 @@
 <text x="240.0" y="445.0" font-size="22" font-weight="600" text-anchor="middle" fill="#172b4d">④ View: 같은 상태를 다시 읽기</text>
 <text x="240.0" y="473.0" font-size="22" font-weight="400" text-anchor="middle" fill="#172b4d">목록 표시와 안 읽은 개수 갱신</text>
 <text x="240" y="558" font-size="20" font-weight="400" text-anchor="middle" fill="#172b4d">다음 사용자 행동 등이 새 Action을 만든다.</text>
-</g></svg>
+</g>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#172b4d"]){fill:#e8eaee}:where(text[fill="#172b4d"]){fill:#e8eaee}:where(:not(text,tspan)[fill="#ffffff"]){fill:#24272d}:where(:not(text,tspan)[stroke="#aab7c8"]){stroke:#5d6572}:where(:not(text,tspan)[fill="#eaf2ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#89aee5"]){stroke:#4f77b8}:where(:not(text,tspan)[fill="#e5f4ef"]){fill:#18302a}:where(:not(text,tspan)[stroke="#6dab97"]){stroke:#418570}}</style>
+</svg>

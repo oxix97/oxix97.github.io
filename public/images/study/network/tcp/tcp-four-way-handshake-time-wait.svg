@@ -44,4 +44,5 @@
   <rect data-geometry="active-closed" x="40" y="650" width="420" height="55" rx="28" fill="#e2e8f0"/>
   <text data-geometry-label="active-closed" class="ink chip" x="250" y="692" text-anchor="middle">CLOSED</text>
   <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L0,8 L11,4 z" fill="#334155"/></marker></defs>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(text[fill="#fff"]){fill:#15171a}:where(:not(text,tspan)[fill="#dcfce7"]){fill:#1a3324}:where(:not(text,tspan)[fill="#ede9fe"]){fill:#2f2749}:where(:not(text,tspan)[fill="#fef3c7"]){fill:#372d15}:where(:not(text,tspan)[fill="#e2e8f0"]){fill:#343941}:where(:not(text,tspan)[fill="#334155"]){fill:#c5cad3}.bg{fill:#1a1c20}.ink{fill:#e8eaee}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f0bd86}.danger{fill:#ff9b94}.line{stroke:#c5cad3}.dash{stroke:#8d95a3}}</style>
 </svg>

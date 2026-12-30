@@ -15,7 +15,3 @@ export const NAV_ITEMS = [
   { label: '블로그', href: '/blog/' },
   { label: '소개', href: '/about/' },
 ] as const;
-
-export function buildCanonicalUrl(pathname: string): string {
-  return new URL(pathname, SITE.url).href;
-}

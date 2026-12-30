@@ -125,10 +125,12 @@ Refresh Token을 도입했다고 서버가 항상 무상태가 되는 것은 아
 
 오른쪽은 자체 검증형 JWT Access Token을 사용하고 Refresh Token을 회전하는 예시다. 왼쪽의 저장소 조회와 오른쪽의 클레임 검증을 비교한다.
 
-<figure class="study-diagram">
+<figure class="study-diagram study-diagram-compact">
   <img
     src="/images/study/network/http/session-token-auth-flow.svg"
     alt="세션 기반 인증은 세션 ID로 서버 저장소를 조회하고 토큰 기반 인증은 Authorization 헤더의 Access Token을 검증한 뒤 Refresh Token으로 갱신하는 흐름 비교"
+    width="480"
+    height="908"
     loading="lazy"
   />
   <figcaption>세션 방식은 서버 저장소의 상태를 찾고, 토큰 방식은 Access Token을 검증한다. Refresh Token 회전과 폐기를 사용하면 인증 서버에도 상태가 생긴다.</figcaption>

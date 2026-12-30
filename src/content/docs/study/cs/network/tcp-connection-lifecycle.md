@@ -39,6 +39,8 @@ TCP는 양방향 바이트 스트림을 제공하므로 연결 수립에서 두 
   <img
     src="/images/study/network/tcp/tcp-three-way-handshake.svg"
     alt="연결 시작 측과 수신 측의 수직 생명선 사이에서 SYN seq=x, SYN-ACK seq=y ack=x+1, ACK ack=y+1이 위에서 아래 순서로 오가며 양쪽이 ESTABLISHED에 이르는 TCP 3-way handshake 상태 전이도"
+    width="1200"
+    height="720"
     loading="lazy"
   />
   <figcaption>두 엔드포인트는 서로 독립적으로 고른 ISN을 SYN과 ACK로 확인한 뒤 ESTABLISHED로 전이한다.</figcaption>
@@ -68,6 +70,8 @@ FIN을 받은 애플리케이션이 바로 송신도 닫으면 ACK와 FIN을 한
   <img
     src="/images/study/network/tcp/tcp-four-way-handshake-time-wait.svg"
     alt="종료 시작 측과 상대 측의 수직 생명선 사이에서 FIN, ACK, FIN, 마지막 ACK가 위에서 아래 순서로 오가고 종료 시작 측은 TIME_WAIT을 거쳐 CLOSED, 상대 측은 CLOSE_WAIT과 LAST_ACK를 거쳐 CLOSED가 되는 TCP 4-way handshake 상태 전이도"
+    width="1200"
+    height="720"
     loading="lazy"
   />
   <figcaption>FIN 수신 측의 ACK는 상대 송신 스트림의 끝을 확인하며, 자신의 송신 종료는 나중의 별도 FIN으로 알린다.</figcaption>

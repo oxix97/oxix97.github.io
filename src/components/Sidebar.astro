@@ -1,0 +1,38 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<Default><slot /></Default>
+
+{
+  /*
+    Starlight는 접힘 상태와 스크롤을 복원하지만 현재 글이 보이는지는 확인하지 않는다.
+    복원이 끝난 직후, 화면을 그리기 전에 실행하려고 인라인으로 둔다.
+  */
+}
+<script is:inline aria-hidden="true">
+  (() => {
+    const pane = document.getElementById('starlight__sidebar');
+    const current = pane?.querySelector('a[aria-current="page"]');
+    if (!pane || !current) return;
+    for (let group = current.closest('details'); group; group = group.parentElement?.closest('details')) {
+      group.open = true;
+    }
+    const item = current.getBoundingClientRect();
+    const view = pane.getBoundingClientRect();
+    if (item.top < view.top || item.bottom > view.bottom) {
+      pane.scrollTop += item.top - view.top - (view.height - item.height) / 2;
+    }
+  })();
+</script>
+
+<script>
+  // Starlight는 펼침 상태를 감싸는 요소에만 기록한다. 스크린 리더가 읽는 버튼에도 옮긴다.
+  const menu = document.querySelector('starlight-menu-button');
+  const button = menu?.querySelector('button');
+  if (menu && button) {
+    new MutationObserver(() => {
+      button.setAttribute('aria-expanded', menu.getAttribute('aria-expanded') ?? 'false');
+    }).observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
+  }
+</script>

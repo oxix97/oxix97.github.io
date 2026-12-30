@@ -17,4 +17,5 @@
   <rect x="20" y="330" width="440" height="68" rx="12" fill="#fff" stroke="#cbd5e1"/>
   <text x="38" y="370" class="bits">00000001</text><text x="342" y="370" class="number">1</text>
   <text x="24" y="437" class="muted">네 십진수 사이에 점을 찍으면 172.16.254.1</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#93c5fd"]){stroke:#4f77b8}:where(:not(text,tspan)[fill="#fff"]){fill:#24272d}:where(:not(text,tspan)[stroke="#cbd5e1"]){stroke:#4a505b}text{fill:#e8eaee}.number{fill:#8fb5ff}.muted{fill:#aab1bd}}</style>
 </svg>

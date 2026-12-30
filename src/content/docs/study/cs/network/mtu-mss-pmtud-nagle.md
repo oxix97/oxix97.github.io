@@ -30,7 +30,7 @@ MTU는 한 링크에서 보낼 수 있는 IP 패킷 전체의 최대 크기다. 
 **MTU는 IP 패킷 전체의 한도이고, MSS는 TCP 데이터의 한도다.**
 
 <figure class="study-diagram">
-  <img src="/images/study/network/tcp/mtu-mss-packet.svg" alt="1500바이트 IP MTU에서 IPv4 헤더 20바이트, TCP 헤더 20바이트, TCP 데이터 1460바이트를 구분한 그림" loading="lazy" />
+  <img src="/images/study/network/tcp/mtu-mss-packet.svg" alt="1500바이트 IP MTU에서 IPv4 헤더 20바이트, TCP 헤더 20바이트, TCP 데이터 1460바이트를 구분한 그림" width="1200" height="720" loading="lazy" />
   <figcaption>1500·20·20·1460바이트는 옵션이 없는 IPv4와 TCP 헤더를 가정한 예시다.</figcaption>
 </figure>
 
@@ -43,7 +43,7 @@ IPv4의 고전적 PMTUD는 DF를 설정한 패킷을 보내고, 너무 큰 패�
 ICMP가 방화벽에서 차단되면 송신자가 크기를 낮출 신호를 받지 못해 연결은 살아 있지만 큰 전송이 멈춘 것처럼 보일 수 있다. 작은 요청은 되고 큰 응답만 정체된다면 패킷 캡처와 장비 로그에서 ICMP, 재전송, 터널 오버헤드를 확인한다. PLPMTUD는 ICMP에만 의존하지 않고 전송 계층의 프로브와 확인으로 크기를 탐색한다.
 
 <figure class="study-diagram">
-  <img src="/images/study/network/tcp/pmtud-path.svg" alt="큰 패킷이 MTU가 작은 링크에서 폐기되고 ICMP 피드백 후 송신자가 작은 크기로 다시 보내는 PMTUD 흐름" loading="lazy" />
+  <img src="/images/study/network/tcp/pmtud-path.svg" alt="큰 패킷이 MTU가 작은 링크에서 폐기되고 ICMP 피드백 후 송신자가 작은 크기로 다시 보내는 PMTUD 흐름" width="1200" height="720" loading="lazy" />
   <figcaption>경로에서 너무 큰 패킷이 폐기된 뒤 피드백을 받아 송신 크기를 조정한다.</figcaption>
 </figure>
 

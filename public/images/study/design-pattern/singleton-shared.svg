@@ -16,4 +16,6 @@
 <path d="M 240 302 L 240 338" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 <rect x="32" y="348" width="416" height="70" rx="12" fill="#e5f4ef" stroke="#6dab97" stroke-width="1.5"/>
 <text x="240.0" y="391.0" font-size="22" font-weight="600" text-anchor="middle" fill="#172b4d">같은 AppSettings 객체를 반환</text>
-</g></svg>
+</g>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#172b4d"]){fill:#e8eaee}:where(text[fill="#172b4d"]){fill:#e8eaee}:where(:not(text,tspan)[fill="#eaf2ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#89aee5"]){stroke:#4f77b8}:where(:not(text,tspan)[fill="#e5f4ef"]){fill:#18302a}:where(:not(text,tspan)[stroke="#6dab97"]){stroke:#418570}}</style>
+</svg>
