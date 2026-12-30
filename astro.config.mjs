@@ -46,8 +46,13 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       components: {
+        Footer: './src/components/Footer.astro',
+        PageTitle: './src/components/PageTitle.astro',
+        Search: './src/components/Search.astro',
+        Sidebar: './src/components/Sidebar.astro',
         SiteTitle: './src/components/SiteTitle.astro',
       },
+      routeMiddleware: './src/starlightRouteData.ts',
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/oxix97' },
       ],
@@ -62,15 +67,18 @@ export default defineConfig({
               items: [
                 { slug: 'study/cs' },
                 {
-                  label: 'design-pattern',
+                  label: '디자인 패턴',
+                  collapsed: true,
                   items: [{ autogenerate: { directory: 'study/cs/design-pattern' } }],
                 },
                 {
-                  label: 'network',
+                  label: '네트워크',
+                  collapsed: true,
                   items: [
                     { slug: 'study/network' },
                     {
                       label: '1. 네트워크 기초',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/network-performance-metrics' },
                         { slug: 'study/network/topology-and-bottlenecks' },
@@ -79,6 +87,7 @@ export default defineConfig({
                     },
                     {
                       label: '2. TCP/IP 및 OSI 계층',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/tcp-ip-layers-and-encapsulation' },
                         { slug: 'study/network/tcp-udp-checksums-crc' },
@@ -88,6 +97,7 @@ export default defineConfig({
                     },
                     {
                       label: '3. IP 주소 체계 및 라우팅',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/routing-and-routing-table' },
                         { slug: 'study/network/ip-mac-arp-rarp' },
@@ -97,14 +107,17 @@ export default defineConfig({
                     },
                     {
                       label: '4. 네트워크 장치',
+                      collapsed: true,
                       items: [{ slug: 'study/network/network-devices-and-ethernet' }],
                     },
                     {
                       label: '5. 유선 및 무선 네트워크',
+                      collapsed: true,
                       items: [{ slug: 'study/network/wired-lan-and-wifi' }],
                     },
                     {
                       label: '6. HTTP 및 REST API',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/http-messages-and-http-1' },
                         { slug: 'study/network/http-2-and-http-3' },
@@ -114,6 +127,7 @@ export default defineConfig({
                     },
                     {
                       label: '7. DNS 및 브라우저 동작',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/browser-rendering' },
                         { slug: 'study/network/url-to-screen' },
@@ -121,14 +135,17 @@ export default defineConfig({
                     },
                     {
                       label: '8. 브라우저 저장소 및 캐싱',
+                      collapsed: true,
                       items: [{ slug: 'study/network/browser-storage-and-cookies' }],
                     },
                     {
                       label: '9. 인증 및 인가',
+                      collapsed: true,
                       items: [{ slug: 'study/network/session-vs-token-authentication' }],
                     },
                     {
                       label: '10. 네트워크 및 웹 보안',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/https-cryptography-and-certificates' },
                         { slug: 'study/network/https-tls-1-3-handshake' },
@@ -137,6 +154,7 @@ export default defineConfig({
                     },
                     {
                       label: '11. 대규모 트래픽 대응',
+                      collapsed: true,
                       items: [
                         { slug: 'study/network/traffic-overload-and-bottlenecks' },
                         { slug: 'study/network/circuit-breaker-and-failure-isolation' },
@@ -145,7 +163,8 @@ export default defineConfig({
                   ],
                 },
                 {
-                  label: 'database',
+                  label: '데이터베이스',
+                  collapsed: true,
                   items: [
                     { slug: 'study/database' },
                     {
@@ -165,6 +184,7 @@ export default defineConfig({
             },
             {
               label: 'Spring',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'study/spring' } }],
             },
           ],
@@ -175,19 +195,26 @@ export default defineConfig({
             { slug: 'interview' },
             {
               label: 'Java',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'interview/java' } }],
             },
             {
               label: 'Spring',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'interview/spring' } }],
             },
             {
               label: 'DB',
+              collapsed: true,
               items: [{ autogenerate: { directory: 'interview/db' } }],
             },
           ],
         },
-        { label: '프로젝트', items: [{ autogenerate: { directory: 'projects' } }] },
+        {
+          label: '프로젝트',
+          collapsed: true,
+          items: [{ autogenerate: { directory: 'projects' } }],
+        },
         { label: '블로그', link: '/blog/' },
         { label: '소개', link: '/about/' },
       ],

@@ -2,14 +2,18 @@
 import Default from '@astrojs/starlight/components/SiteTitle.astro';
 import { NAV_ITEMS } from '../lib/site';
 
-const links = NAV_ITEMS.filter(({ href }) => href !== '/');
+const { pathname } = Astro.url;
+const links = NAV_ITEMS.filter(({ href }) => href !== '/').map((item) => ({
+  ...item,
+  current: pathname === item.href ? ('page' as const) : pathname.startsWith(item.href) || undefined,
+}));
 ---
 
 <Default><slot /></Default>
 <nav class="desktop-links" aria-label="주 메뉴">
-  {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+  {links.map(({ href, label, current }) => <a href={href} aria-current={current}>{label}</a>)}
 </nav>
-{Astro.url.pathname === '/' && (
+{pathname === '/' && (
   <details class="home-menu">
     <summary>메뉴</summary>
     <nav aria-label="주 메뉴">
@@ -33,9 +37,10 @@ const links = NAV_ITEMS.filter(({ href }) => href !== '/');
     border-radius: 0.5rem;
   }
   a { color: var(--sl-color-text-accent); white-space: nowrap; }
+  a[aria-current] { color: var(--sl-color-white); font-weight: 700; }
   .home-menu a { padding: 0.5rem; }
   @media (min-width: 72rem) {
     .home-menu { display: none; }
-    .desktop-links { display: flex; gap: 0.8rem; margin-inline-start: 0.8rem; }
+    .desktop-links { display: flex; align-items: center; gap: 0.8rem; margin-inline-start: 0.8rem; }
   }
 </style>

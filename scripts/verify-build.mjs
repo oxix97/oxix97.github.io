@@ -353,10 +353,10 @@ for (const pagePath of [
   if (networkMarker === -1) {
     throw new Error(`${pagePath} sidebar is missing /study/network/ hub link`);
   }
-  const databaseMarker = sidebarHtml.indexOf('>database<', networkMarker);
+  const databaseMarker = sidebarHtml.indexOf('>데이터베이스<', networkMarker);
   const springMarker = sidebarHtml.indexOf('>Spring<', databaseMarker);
   if (databaseMarker === -1 || springMarker === -1) {
-    throw new Error(`${pagePath} sidebar must list network, database, then Spring`);
+    throw new Error(`${pagePath} sidebar must list 네트워크, 데이터베이스, then Spring`);
   }
   const databaseSidebar = sidebarHtml.slice(databaseMarker, springMarker);
   for (const href of [

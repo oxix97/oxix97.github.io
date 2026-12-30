@@ -1,0 +1,115 @@
+---
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+
+<script>
+  // Pagefind 기본 화면에 없는 키보드 이동, 결과 수 안내, 검색어 유지를 더한다.
+  const dialog = document.querySelector<HTMLDialogElement>('site-search dialog');
+  const container = dialog?.querySelector('#starlight__search');
+
+  if (dialog && container) {
+    const storageKey = 'search-query';
+    const getInput = () => container.querySelector<HTMLInputElement>('.pagefind-ui__search-input');
+    const getMessage = () => container.querySelector('.pagefind-ui__message')?.textContent ?? '';
+    /** 결과 목록이 지금 입력한 검색어의 것인지 확인한다. 입력 직후에는 이전 결과가 남아 있다. */
+    const isSettled = () =>
+      container.querySelector('.pagefind-ui__results') !== null &&
+      getMessage().includes(`“${getInput()?.value}”`);
+
+    const readQuery = () => {
+      try {
+        return sessionStorage.getItem(storageKey) ?? '';
+      } catch {
+        return '';
+      }
+    };
+    const storeQuery = (query: string) => {
+      try {
+        sessionStorage.setItem(storageKey, query);
+      } catch {}
+    };
+
+    dialog.addEventListener('keydown', (event) => {
+      // Safari는 한글 조합을 끝내는 Enter에서 isComposing 대신 keyCode 229만 알려 준다.
+      if (event.isComposing || event.keyCode === 229) return;
+      const input = getInput();
+      const links = [
+        ...container.querySelectorAll<HTMLAnchorElement>('.pagefind-ui__result-link'),
+      ];
+      const focused = links.indexOf(document.activeElement as HTMLAnchorElement);
+      const isTyping = document.activeElement === input;
+      if (!isTyping && focused === -1) return;
+
+      if (event.key === 'Enter' && isTyping) {
+        if (isSettled()) links[0]?.click();
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const next = focused + (event.key === 'ArrowDown' ? 1 : -1);
+        const target = next === -1 ? input : links[next];
+        if (!target || next < -1) return;
+        event.preventDefault();
+        target.focus();
+      }
+    });
+
+    container.addEventListener('input', () => storeQuery(getInput()?.value ?? ''));
+    container.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('.pagefind-ui__search-clear')) storeQuery('');
+    });
+    container.addEventListener('focusin', (event) => {
+      const input = getInput();
+      const query = readQuery();
+      if (!input || event.target !== input || input.value || !query) return;
+      input.value = query;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.select();
+    });
+
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    dialog.append(status);
+    new MutationObserver(() => {
+      const message = isSettled() ? getMessage().trim() : '';
+      if (status.textContent !== message) status.textContent = message;
+    }).observe(container, { childList: true, subtree: true, characterData: true });
+  }
+</script>
+
+<style is:global>
+  /* Pagefind는 영역 이름을 카드 맨 끝에 둔다. 훑어볼 때 먼저 보이도록 제목 아래로 옮긴다. */
+  #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title {
+    order: -2;
+    padding-bottom: 0;
+  }
+
+  #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title::before {
+    inset-block-start: var(--sl-search-result-pad-block);
+  }
+
+  #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-tags {
+    order: -1;
+    margin: 0;
+    padding: 0 var(--sl-search-result-pad-inline-end) 0.25rem;
+    padding-inline-start: var(--sl-search-result-pad-inline-start);
+    border: solid var(--sl-rapide-ui-border-color);
+    border-width: 0 1px;
+    border-radius: 0;
+    background: var(--sl-rapide-ui-bg-color);
+  }
+
+  #starlight__search .pagefind-ui__result-title + .pagefind-ui__result-tags,
+  #starlight__search .pagefind-ui__result-nested:nth-last-child(2) {
+    border-bottom: 1px solid var(--sl-rapide-ui-border-color);
+    border-radius: 0 0 var(--sl-search-corners) var(--sl-search-corners);
+  }
+
+  #starlight__search .pagefind-ui__result-tag {
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+  }
+</style>

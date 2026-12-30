@@ -997,8 +997,8 @@ describe('network Study series', () => {
     expect(config).toContain("'/study/network/http-headers-and-versions':");
     expect(config).toContain("'/study/network/http-messages-and-http-1/'");
 
-    const networkStart = config.indexOf("label: 'network'");
-    const databaseStart = config.indexOf("label: 'database'", networkStart);
+    const networkStart = config.indexOf("label: '네트워크'");
+    const databaseStart = config.indexOf("label: '데이터베이스'", networkStart);
     expect(networkStart).toBeGreaterThan(-1);
     expect(databaseStart).toBeGreaterThan(networkStart);
     const networkBlock = config.slice(networkStart, databaseStart);
