@@ -22,4 +22,6 @@
 <path d="M 128 256 L 128 355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 <path d="M 352 338 L 352 355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
 <text x="240" y="461" font-size="20" font-weight="400" text-anchor="middle" fill="#172b4d">하나를 원했지만 서로 다른 객체가 생긴다.</text>
-</g></svg>
+</g>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#172b4d"]){fill:#e8eaee}:where(text[fill="#172b4d"]){fill:#e8eaee}:where(:not(text,tspan)[fill="#eaf2ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#89aee5"]){stroke:#4f77b8}:where(:not(text,tspan)[fill="#fff1e1"]){fill:#33271a}:where(:not(text,tspan)[stroke="#d4a268"]){stroke:#9a7139}}</style>
+</svg>

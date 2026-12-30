@@ -54,4 +54,5 @@
 <rect x="221" y="738" width="136" height="36" rx="8" fill="#047857"/>
 <text x="289" y="762" text-anchor="middle" class="on">B2 계속 전달</text>
 <path d="M364 756H438" class="flow" marker-end="url(#arrow)"/>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#e2e8f0"]){fill:#343941}:where(:not(text,tspan)[fill="#1d4ed8"]){fill:#8fb5ff}:where(:not(text,tspan)[fill="#047857"]){fill:#63cfa5}:where(:not(text,tspan)[fill="#b45309"]){fill:#f2b168}:where(:not(text,tspan)[fill="#b91c1c"]){fill:#ff9b94}:where(:not(text,tspan)[stroke="#b91c1c"]){stroke:#ff9b94}text{fill:#e8eaee}.party{fill:#24272d}.muted{fill:#aab1bd}.on{fill:#15171a}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f2b168}.red{fill:#ff9b94}.flow{stroke:#aab1bd}.life{stroke:#6f7785}.box{fill:#24272d;stroke:#6f7785}}</style>
 </svg>

@@ -25,4 +25,5 @@
 <text x="40" y="342" class="" text-anchor="start">공유 매체의 고장은</text>
 <text x="40" y="376" class="" text-anchor="start">여러 노드의 통신에 영향을 준다.</text>
 <text x="40" y="410" class="" text-anchor="start">말단 고장과 매체 고장은 다르다.</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[stroke="#b91c1c"]){stroke:#ff9b94}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[fill="#fff"]){fill:#24272d}:where(:not(text,tspan)[stroke="#cbd5e1"]){stroke:#4a505b}text{fill:#e8eaee}.muted{fill:#aab1bd}.blue{fill:#8fb5ff}.red{fill:#ff9b94}.green{fill:#63cfa5}}</style>
 </svg>

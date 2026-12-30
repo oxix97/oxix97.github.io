@@ -21,4 +21,5 @@
 <text x="40" y="610" class="" text-anchor="start">Kafka → 소비자: 비동기 처리</text>
 <text x="40" y="644" class="" text-anchor="start">소비 완료는 사용자 응답과 별도</text>
 <text x="24" y="716" class="muted" text-anchor="start">점선: 별도로 관측할 후속 처리</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#fff"]){fill:#24272d}:where(:not(text,tspan)[stroke="#cbd5e1"]){stroke:#4a505b}:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}:where(:not(text,tspan)[fill="#ecfdf5"]){fill:#18302a}text{fill:#e8eaee}.muted{fill:#aab1bd}.blue{fill:#8fb5ff}.red{fill:#ff9b94}.green{fill:#63cfa5}}</style>
 </svg>

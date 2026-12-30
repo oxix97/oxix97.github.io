@@ -27,4 +27,5 @@
 <path d="M286 382C250 444 200 444 164 382" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
 <text x="240" y="478" text-anchor="middle" class="red bold">실패율·느린 호출률 기준 이상 → OPEN</text>
 <text x="24" y="508" class="muted">실제 임계치와 전환 설정은 라이브러리 구성에 따라 다르다.</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#ecfdf5"]){fill:#18302a}:where(:not(text,tspan)[stroke="#15803d"]){stroke:#63cfa5}:where(:not(text,tspan)[fill="#fff1f2"]){fill:#371e1f}:where(:not(text,tspan)[stroke="#b91c1c"]){stroke:#ff9b94}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#2563eb"]){stroke:#8fb5ff}:where(:not(text,tspan)[stroke="#475569"]){stroke:#aab1bd}text{fill:#e8eaee}.muted{fill:#aab1bd}.green{fill:#86d9a3}.red{fill:#ffb0aa}.blue{fill:#a9c6ff}}</style>
 </svg>

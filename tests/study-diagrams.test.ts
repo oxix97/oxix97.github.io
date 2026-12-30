@@ -1,5 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
+import { listDiagrams, withDarkTheme } from '../scripts/diagram-dark-theme.mjs';
 
 const docsRoot = new URL('../src/content/docs/', import.meta.url);
 const publicRoot = new URL('../public/', import.meta.url);
@@ -28,5 +29,17 @@ describe('study diagrams', () => {
     }
 
     expect(imageCount).toBeGreaterThan(0);
+  });
+
+  it('keeps the dark theme colors of every SVG up to date', async () => {
+    const diagrams = await listDiagrams();
+    expect(diagrams.length).toBeGreaterThan(0);
+    for (const url of diagrams) {
+      const svg = await readFile(url, 'utf8');
+      expect(
+        svg === withDarkTheme(svg),
+        `${url.pathname}: node scripts/diagram-dark-theme.mjs 를 실행하세요`,
+      ).toBe(true);
+    }
   });
 });

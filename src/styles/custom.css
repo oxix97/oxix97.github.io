@@ -203,9 +203,23 @@ body {
   height: auto;
   border: 1px solid var(--sl-rapide-ui-border-color);
   border-radius: 0.75rem;
+  /* SVG 바탕과 같은 색. 글자색은 그림을 불러오지 못했을 때 보이는 대체 설명에 쓰인다. */
   background: #f8fafc;
-  /* 그림을 불러오지 못했을 때 보이는 대체 설명. 배경이 두 테마에서 모두 밝다. */
   color: #1e293b;
+}
+
+@media screen {
+  :root[data-theme='dark'] .sl-markdown-content .study-diagram img {
+    background: #1a1c20;
+    color: #c5cad3;
+  }
+}
+
+/* 어두운 테마로 읽다가 인쇄해도 그림은 밝은 색으로 찍는다. */
+@media print {
+  .sl-markdown-content .study-diagram img {
+    color-scheme: light;
+  }
 }
 
 .sl-markdown-content .study-diagram figcaption {

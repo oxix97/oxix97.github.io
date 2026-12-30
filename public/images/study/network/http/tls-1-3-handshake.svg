@@ -42,4 +42,5 @@
 <text x="240" y="886" text-anchor="middle" class="muted">HTTP 데이터는 AEAD로</text>
 <text x="240" y="909" text-anchor="middle" class="muted">기밀성과 무결성 보호</text>
 <path d="M94 946H386" class="flow" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#1d4ed8"]){fill:#8fb5ff}:where(:not(text,tspan)[fill="#047857"]){fill:#63cfa5}text{fill:#e8eaee}.party{fill:#15171a}.muted{fill:#aab1bd}.on{fill:#24272d}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f2b168}.red{fill:#ff9b94}.flow{stroke:#aab1bd}.life{stroke:#6f7785}.box{fill:#24272d;stroke:#6f7785}}</style>
 </svg>

@@ -76,4 +76,5 @@
 <text x="356" y="819" text-anchor="middle" class="bold violet">Token을 보낸다</text>
 <text x="356" y="843" text-anchor="middle" class="muted">회전 · 폐기를 쓰면 인증</text>
 <text x="356" y="866" text-anchor="middle" class="muted">서버도 상태 보관</text>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#475569"]){fill:#aab1bd}:where(:not(text,tspan)[fill="#f8fafc"]){fill:#1a1c20}:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[stroke="#93c5fd"]){stroke:#4f77b8}:where(:not(text,tspan)[fill="#0f172a"]){fill:#e8eaee}:where(:not(text,tspan)[fill="#1d4ed8"]){fill:#8fb5ff}:where(:not(text,tspan)[fill="#fff"]){fill:#24272d}:where(:not(text,tspan)[fill="#f5f3ff"]){fill:#282140}:where(:not(text,tspan)[stroke="#c4b5fd"]){stroke:#7a64ba}:where(:not(text,tspan)[fill="#6d28d9"]){fill:#c3a8ff}:where(:not(text,tspan)[fill="#b45309"]){fill:#f2b168}text{fill:#e8eaee}.party{fill:#24272d}.muted{fill:#aab1bd}.on{fill:#15171a}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f2b168}.red{fill:#ff9b94}.flow{stroke:#aab1bd}.life{stroke:#6f7785}.box{fill:#24272d;stroke:#6f7785}}</style>
 </svg>

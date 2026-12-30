@@ -35,4 +35,5 @@
     <text class="protocol" x="375" y="616">Ethernet · Wi-Fi</text>
     <text class="amber pdu" x="965" y="616" text-anchor="middle">프레임</text>
   </g>
+<style data-theme="dark">@media (prefers-color-scheme:dark){:where(:not(text,tspan)[fill="#eff6ff"]){fill:#1c273b}:where(:not(text,tspan)[fill="#f5f3ff"]){fill:#282140}:where(:not(text,tspan)[fill="#ecfdf5"]){fill:#18302a}:where(:not(text,tspan)[fill="#fff7ed"]){fill:#33271a}.bg{fill:#1a1c20}.ink{fill:#e8eaee}.blue{fill:#8fb5ff}.violet{fill:#c3a8ff}.green{fill:#63cfa5}.amber{fill:#f0bd86}.card{stroke:#4a505b}.label{fill:#15171a}.protocol{fill:#e8eaee}}</style>
 </svg>
