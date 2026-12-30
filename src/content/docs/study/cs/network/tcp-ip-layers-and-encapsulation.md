@@ -27,6 +27,8 @@ HTTP 요청이 느릴 때 애플리케이션, TCP, IP, 링크 문제를 한꺼�
   <img
     src="/images/study/network/tcp/tcp-ip-layer-stack.svg"
     alt="애플리케이션·전송·인터넷·네트워크 접근 계층의 책임과 PDU를 위에서 아래로 나타낸 TCP/IP 4계층 구조도"
+    width="1200"
+    height="720"
     loading="lazy"
   />
   <figcaption>각 계층은 정해진 책임과 PDU를 가지며 상위 계층의 데이터를 아래 계층으로 전달한다.</figcaption>
@@ -75,6 +77,8 @@ RFC 768의 UDP는 한 번에 전달받은 데이터그램의 길이를 헤더에
   <img
     src="/images/study/network/tcp/tcp-encapsulation-flow.svg"
     alt="TCP 기반 HTTP/1.1 메시지가 송신 측에서 TCP 세그먼트, IP 패킷, 링크 프레임으로 캡슐화되고 수신 측에서 역순으로 처리되는 흐름도"
+    width="1200"
+    height="720"
     loading="lazy"
   />
   <figcaption>TCP 기반 HTTP/1.1 예시에서 송신 측은 계층 정보를 누적하고, 수신 측은 링크 프레임부터 역순으로 처리한다.</figcaption>
