@@ -78,6 +78,12 @@ import Default from '@astrojs/starlight/components/Search.astro';
 </script>
 
 <style is:global>
+  /* Pagefind 기본값은 투명도 20%라 안내 글자를 읽을 수 없다. */
+  #starlight__search .pagefind-ui__search-input::placeholder {
+    color: var(--sl-color-gray-3);
+    opacity: 1;
+  }
+
   /* Pagefind는 영역 이름을 카드 맨 끝에 둔다. 훑어볼 때 먼저 보이도록 제목 아래로 옮긴다. */
   #starlight__search .pagefind-ui__result-inner > .pagefind-ui__result-title {
     order: -2;

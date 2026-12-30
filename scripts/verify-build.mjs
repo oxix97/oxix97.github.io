@@ -400,6 +400,20 @@ for (const pagePath of [
   }
 }
 
+const checklistArticle = await readFile(
+  new URL('study/network/rest-api/index.html', distUrl),
+  'utf8',
+);
+const emptyCheckboxes = [...checklistArticle.matchAll(/<input\b[^>]*type="checkbox"[^>]*>/g)]
+  .map(([input]) => input)
+  .filter((input) => !/\schecked\b/.test(input));
+if (
+  emptyCheckboxes.length === 0 ||
+  emptyCheckboxes.some((input) => !input.includes('aria-hidden="true"'))
+) {
+  throw new Error('empty checklist checkboxes must be hidden from assistive technology');
+}
+
 const article = await readFile(
   new URL('projects/stockwellness/index.html', distUrl),
   'utf8',

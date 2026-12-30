@@ -3,6 +3,26 @@ import { defineConfig } from 'astro/config';
 import starlightBlog from 'starlight-blog';
 import starlightThemeRapide from 'starlight-theme-rapide';
 
+/** 체크리스트의 빈 체크박스는 누를 수 없는 표시다. 이름 없는 조작 요소로 읽히지 않게 숨긴다. */
+const hideEmptyCheckboxes = {
+  name: 'hide-empty-checkboxes',
+  hooks: {
+    'astro:config:setup': ({ config }) => {
+      config.markdown.processor.options.hastPlugins.push({
+        name: 'hide-empty-checkboxes',
+        element: {
+          filter: ['input'],
+          visit(node, ctx) {
+            if (node.properties.type === 'checkbox' && !node.properties.checked) {
+              ctx.setProperty(node, 'ariaHidden', 'true');
+            }
+          },
+        },
+      });
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://oxix97.github.io',
   output: 'static',
@@ -14,6 +34,7 @@ export default defineConfig({
       '/study/network/http-messages-and-http-1/',
   },
   integrations: [
+    hideEmptyCheckboxes,
     starlight({
       title: 'oxix97의 개발 기록',
       description: '문제 해결 과정과 기술적 판단을 기록하는 백엔드 개발자 포트폴리오',

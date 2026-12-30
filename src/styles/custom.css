@@ -76,6 +76,11 @@ body {
   color: var(--sl-color-text-accent);
 }
 
+/* 코드 배경 위에서는 강조색의 대비가 부족하다. */
+.sl-markdown-content .interview-question[open] summary code {
+  color: var(--sl-color-white);
+}
+
 .sl-markdown-content .interview-question > :not(summary) {
   margin-inline: 1.25rem;
 }
